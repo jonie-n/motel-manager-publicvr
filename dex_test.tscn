@@ -6,8 +6,9 @@
 
 [node name="DexTest" type="Node2D"]
 
-[node name="Overworld" type="Node2D" parent="."]
+[node name="Overworld" type="Node2D" parent="." node_paths=PackedStringArray("room1")]
 script = ExtResource("1_he0v3")
+room1 = NodePath("rooms/room1")
 
 [node name="startPoint" type="Node2D" parent="Overworld"]
 position = Vector2(646, 460)

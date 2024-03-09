@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var start_pos: Node2D
+var start_pos
 @export var room1: Sprite2D
 
 var player
@@ -10,10 +10,10 @@ var moving = false;
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	start_pos = $startPoint
+	start_pos = $startPoint.get_position()
 	room1 = $rooms/room1
-	player = $player
-	player.set_position(position())
+	player = $Player
+	player.set_position(start_pos)
 	pass # Replace with function body.
 
 
