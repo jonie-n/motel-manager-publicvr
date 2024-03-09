@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmapw5fsqvmwj"]
+
+[ext_resource type="Script" path="res://Overworld.gd" id="1_he0v3"]
+[ext_resource type="Texture2D" uid="uid://b3dne6x17pucl" path="res://icon.svg" id="1_ydb8e"]
+[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="2_mgxdn"]
+
+[node name="DexTest" type="Node2D"]
+
+[node name="Overworld" type="Node2D" parent="."]
+script = ExtResource("1_he0v3")
+
+[node name="startPoint" type="Node2D" parent="Overworld"]
+position = Vector2(646, 460)
+
+[node name="Player" type="Sprite2D" parent="Overworld"]
+position = Vector2(554, 381)
+scale = Vector2(0.484375, 0.484375)
+texture = ExtResource("1_ydb8e")
+
+[node name="rooms" type="Node2D" parent="Overworld"]
+
+[node name="room1" type="Sprite2D" parent="Overworld/rooms"]
+position = Vector2(385, 264)
+texture = ExtResource("2_mgxdn")
+
+[node name="Button" type="Button" parent="Overworld/rooms/room1"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -49.0
+offset_right = -50.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="Overworld/rooms/room1/Button" to="Overworld" method="goto_room1"]
