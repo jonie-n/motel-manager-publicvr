@@ -1,3 +1,18 @@
-[gd_scene format=3 uid="uid://23ckc4wtlpgq"]
+[gd_scene load_steps=3 format=3 uid="uid://23ckc4wtlpgq"]
+
+[ext_resource type="Script" path="res://GameManager.gd" id="1_wcjfa"]
+[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="2_y2vk5"]
 
 [node name="MAIN_SCENE" type="Node2D"]
+
+[node name="GameManager" type="Node2D" parent="."]
+script = ExtResource("1_wcjfa")
+
+[node name="mainMenu" type="Sprite2D" parent="GameManager"]
+texture = ExtResource("2_y2vk5")
+
+[node name="Button" type="Button" parent="GameManager"]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="GameManager/Button" to="GameManager" method="_progress_state"]
