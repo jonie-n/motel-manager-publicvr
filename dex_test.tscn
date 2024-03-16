@@ -53,4 +53,8 @@ curve = SubResource("Curve2D_by17y")
 position = Vector2(312, 151)
 rotation = -2.70408
 
+[node name="Sprite2D" type="Sprite2D" parent="Overworld/rooms/room1/room1path/room1pathfollow2D"]
+visible = false
+texture = ExtResource("2_wwnf3")
+
 [connection signal="pressed" from="Overworld/rooms/room1/Button" to="Overworld" method="_goto_room1"]
