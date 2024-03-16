@@ -1,3 +1,41 @@
-[gd_scene format=3 uid="uid://dbmiwgvp4ha4q"]
+[gd_scene load_steps=6 format=3 uid="uid://dbmiwgvp4ha4q"]
+
+[ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="1_lwbbu"]
+[ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="2_fjprj"]
+[ext_resource type="Script" path="res://plant_button.gd" id="3_782ei"]
+[ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="4_pocmm"]
+[ext_resource type="Script" path="res://amongus_button.gd" id="5_nujmq"]
 
 [node name="jacqtest" type="Node2D"]
+
+[node name="hotel_background" type="TextureRect" parent="."]
+offset_left = -317.0
+offset_top = -19.0
+offset_right = 1786.74
+offset_bottom = 684.0
+texture = ExtResource("1_lwbbu")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="plant_button" type="TextureButton" parent="."]
+offset_left = 336.0
+offset_top = 431.0
+offset_right = 794.0
+offset_bottom = 1192.0
+scale = Vector2(0.200311, 0.17618)
+texture_normal = ExtResource("2_fjprj")
+stretch_mode = 0
+script = ExtResource("3_782ei")
+
+[node name="amongus_button" type="TextureButton" parent="."]
+offset_left = 636.0
+offset_top = 328.0
+offset_right = 1117.0
+offset_bottom = 807.0
+scale = Vector2(0.326503, 0.37521)
+texture_normal = ExtResource("4_pocmm")
+script = ExtResource("5_nujmq")
+
+[connection signal="pressed" from="plant_button" to="plant_button" method="_on_pressed"]
+[connection signal="pressed" from="amongus_button" to="plant_button" method="_on_amongus_button_pressed"]
+[connection signal="pressed" from="amongus_button" to="amongus_button" method="_on_pressed"]
