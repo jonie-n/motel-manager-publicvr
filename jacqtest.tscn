@@ -1,10 +1,30 @@
-[gd_scene load_steps=6 format=3 uid="uid://dbmiwgvp4ha4q"]
+[gd_scene load_steps=11 format=3 uid="uid://dbmiwgvp4ha4q"]
 
 [ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="1_lwbbu"]
 [ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="2_fjprj"]
 [ext_resource type="Script" path="res://plant_button.gd" id="3_782ei"]
 [ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="4_pocmm"]
 [ext_resource type="Script" path="res://amongus_button.gd" id="5_nujmq"]
+[ext_resource type="Script" path="res://drag_area.gd" id="6_wklwa"]
+[ext_resource type="Script" path="res://object.gd" id="8_o6hx2"]
+[ext_resource type="Texture2D" uid="uid://ks2g4jjtk3hs" path="res://test asset/terraria.png" id="9_ff3uf"]
+
+[sub_resource type="GDScript" id="GDScript_jotij"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78h4s"]
+size = Vector2(142, 218)
 
 [node name="jacqtest" type="Node2D"]
 
@@ -36,6 +56,35 @@ scale = Vector2(0.326503, 0.37521)
 texture_normal = ExtResource("4_pocmm")
 script = ExtResource("5_nujmq")
 
+[node name="drag_area" type="StaticBody2D" parent="." groups=["droppable"]]
+script = ExtResource("6_wklwa")
+
+[node name="platform" type="CollisionShape2D" parent="drag_area"]
+script = SubResource("GDScript_jotij")
+
+[node name="rectangle" type="TextureRect" parent="drag_area"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="object" type="Node2D" parent="."]
+script = ExtResource("8_o6hx2")
+
+[node name="Sprite2D" type="Sprite2D" parent="object"]
+position = Vector2(122, 483)
+scale = Vector2(0.244178, 0.223708)
+texture = ExtResource("9_ff3uf")
+
+[node name="Area2D" type="Area2D" parent="object"]
+scale = Vector2(1.4977, 1.35011)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="object/Area2D"]
+position = Vector2(672.365, 317.012)
+shape = SubResource("RectangleShape2D_78h4s")
+
 [connection signal="pressed" from="plant_button" to="plant_button" method="_on_pressed"]
 [connection signal="pressed" from="amongus_button" to="plant_button" method="_on_amongus_button_pressed"]
 [connection signal="pressed" from="amongus_button" to="amongus_button" method="_on_pressed"]
+[connection signal="body_entered" from="object/Area2D" to="object" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="object/Area2D" to="object" method="_on_area_2d_body_exited"]
+[connection signal="mouse_entered" from="object/Area2D" to="object" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="object/Area2D" to="object" method="_on_area_2d_mouse_exited"]
