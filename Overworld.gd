@@ -1,5 +1,7 @@
 extends Node2D
 
+signal progess_state(room)
+
 var start_pos
 @export var room1: Node2D
 @export var room2: Node2D
@@ -8,6 +10,7 @@ var player
 var next_goal: Node2D
 var moving = false;
 var move_node: Node2D
+var selected_room = 0
 
 var moving_stop
 
@@ -33,16 +36,19 @@ func _process(delta):
    move_node.set_progress_ratio(0.0)
    moving = false
    player.set_position(start_pos)
+   progess_state.emit(selected_room)
   pass 
 
 
 func _goto_room1():
+ selected_room = 1
  next_goal = room1
  moving = true
  move_node = $rooms/room1/room1path/room1pathfollow2D
  pass # Replace with function body.
 
 func _goto_room2():
+ selected_room = 2
  next_goal = room2
  moving = true
  move_node = $rooms/room2/room2path/room2pathfollow2D

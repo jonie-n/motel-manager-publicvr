@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://23ckc4wtlpgq"]
+[gd_scene load_steps=10 format=3 uid="uid://23ckc4wtlpgq"]
 
 [ext_resource type="Script" path="res://GameManager.gd" id="1_wcjfa"]
 [ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_gry4f"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://baaldyaty47k6" path="res://test asset/housebackgroundgreyscale-2.png" id="4_gx1j3"]
 [ext_resource type="Texture2D" uid="uid://cscg7jxn81egx" path="res://test asset/test 23.png" id="5_t57vp"]
 [ext_resource type="Texture2D" uid="uid://bdijbyhgls5gd" path="res://test asset/mooseoverworld.png" id="6_o8i6n"]
+[ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="7_nwmgn"]
 
 [sub_resource type="Curve2D" id="Curve2D_45jvw"]
 _data = {
@@ -21,9 +22,10 @@ point_count = 5
 
 [node name="MAIN_SCENE" type="Node2D"]
 
-[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("overworld")]
+[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("overworld", "testSprite")]
 script = ExtResource("1_wcjfa")
 overworld = NodePath("Overworld")
+testSprite = NodePath("Node2D")
 
 [node name="mainMenu" type="Sprite2D" parent="GameManager"]
 position = Vector2(580, 328.5)
@@ -118,6 +120,14 @@ skew = 0.345
 visible = false
 texture = ExtResource("5_t57vp")
 
-[connection signal="pressed" from="GameManager/menuButton" to="GameManager" method="_progress_state"]
+[node name="Node2D" type="Node2D" parent="GameManager"]
+visible = false
+
+[node name="Amongus" type="Sprite2D" parent="GameManager/Node2D"]
+position = Vector2(595, 366)
+texture = ExtResource("7_nwmgn")
+
+[connection signal="pressed" from="GameManager/menuButton" to="GameManager" method="_progress_stuff"]
+[connection signal="progess_state" from="GameManager/Overworld" to="GameManager" method="_progress_state"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room1/Button" to="GameManager/Overworld" method="_goto_room1"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room2/Button" to="GameManager/Overworld" method="_goto_room2"]
