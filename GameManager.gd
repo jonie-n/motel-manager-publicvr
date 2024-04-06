@@ -2,7 +2,7 @@ extends Node
 
 var current_scene = null
 var progress_tracker = 0
-var tracker = [false, false]
+var tracker = [false, false, false]
 
 var menu
 var menuButton

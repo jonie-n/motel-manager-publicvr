@@ -5,6 +5,7 @@ signal progess_state(room)
 var start_pos
 @export var room1: Node2D
 @export var room2: Node2D
+@export var room3: Node2D
 var player
 
 var next_goal: Node2D
@@ -19,6 +20,7 @@ func _ready():
  start_pos = $startPoint.get_position()
  room1 = $rooms/room1
  room2 = $rooms/room2
+ room3 = $rooms/room3
  player = $Player
  move_node = $rooms/room1/room1path/room1pathfollow2D
  move_node.set_h_offset(0)
@@ -54,6 +56,12 @@ func _goto_room2():
  move_node = $rooms/room2/room2path/room2pathfollow2D
  pass
 	
+func _goto_room3():
+ selected_room = 3
+ next_goal = room3
+ moving = true
+ move_node = $rooms/room3/room3path/room2pathfollow2D
+ pass
 
 func _goto_goal(goal):
  

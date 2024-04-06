@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://23ckc4wtlpgq"]
+[gd_scene load_steps=11 format=3 uid="uid://23ckc4wtlpgq"]
 
 [ext_resource type="Script" path="res://GameManager.gd" id="1_wcjfa"]
 [ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_gry4f"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://baaldyaty47k6" path="res://test asset/housebackgroundgreyscale-2.png" id="4_gx1j3"]
 [ext_resource type="Texture2D" uid="uid://cscg7jxn81egx" path="res://test asset/test 23.png" id="5_t57vp"]
 [ext_resource type="Texture2D" uid="uid://bdijbyhgls5gd" path="res://test asset/mooseoverworld.png" id="6_o8i6n"]
-[ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="7_nwmgn"]
+[ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="7_n1lwe"]
 
 [sub_resource type="Curve2D" id="Curve2D_45jvw"]
 _data = {
@@ -20,9 +20,16 @@ _data = {
 }
 point_count = 5
 
+[sub_resource type="Curve2D" id="Curve2D_svx8r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -14.881, -12.8049, 0, 0, 0, 0, -62.5, 19.5122, 0, 0, 0, 0, -67.8572, -93.2927, 0, 0, 0, 0, -33.9286, -117.683, 0, 0, 0, 0, 51.1904, -124.39, 0, 0, 0, 0, 105.357, -187.805)
+}
+point_count = 6
+
 [node name="MAIN_SCENE" type="Node2D"]
 
 [node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("overworld", "testSprite")]
+scale = Vector2(1.68, 1.64)
 script = ExtResource("1_wcjfa")
 overworld = NodePath("Overworld")
 testSprite = NodePath("Node2D")
@@ -38,11 +45,11 @@ offset_top = 77.0
 offset_right = 995.0
 offset_bottom = 529.0
 
-[node name="Overworld" type="Node2D" parent="GameManager" node_paths=PackedStringArray("room1", "room2")]
-visible = false
+[node name="Overworld" type="Node2D" parent="GameManager" node_paths=PackedStringArray("room1", "room2", "room3")]
 script = ExtResource("3_es814")
-room1 = NodePath("")
+room1 = NodePath("rooms/room1")
 room2 = NodePath("rooms/room2")
+room3 = NodePath("rooms/room3")
 
 [node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld"]
 scale = Vector2(0.361944, 0.367919)
@@ -120,14 +127,43 @@ skew = 0.345
 visible = false
 texture = ExtResource("5_t57vp")
 
+[node name="room3" type="Node2D" parent="GameManager/Overworld/rooms"]
+position = Vector2(654.167, 320.732)
+scale = Vector2(1, 1)
+
+[node name="Button" type="Button" parent="GameManager/Overworld/rooms/room3"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 67.8572
+offset_top = -217.683
+offset_right = 142.857
+offset_bottom = -168.683
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room3path" type="Path2D" parent="GameManager/Overworld/rooms/room3"]
+curve = SubResource("Curve2D_svx8r")
+
+[node name="room2pathfollow2D" type="PathFollow2D" parent="GameManager/Overworld/rooms/room3/room3path"]
+position = Vector2(-14.881, -12.8049)
+rotation = 2.54533
+scale = Vector2(0.407295, 0.500715)
+skew = 0.345
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/rooms/room3/room3path/room2pathfollow2D"]
+visible = false
+texture = ExtResource("5_t57vp")
+
 [node name="Node2D" type="Node2D" parent="GameManager"]
 visible = false
 
 [node name="Amongus" type="Sprite2D" parent="GameManager/Node2D"]
 position = Vector2(595, 366)
-texture = ExtResource("7_nwmgn")
+texture = ExtResource("7_n1lwe")
 
 [connection signal="pressed" from="GameManager/menuButton" to="GameManager" method="_progress_stuff"]
 [connection signal="progess_state" from="GameManager/Overworld" to="GameManager" method="_progress_state"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room1/Button" to="GameManager/Overworld" method="_goto_room1"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room2/Button" to="GameManager/Overworld" method="_goto_room2"]
+[connection signal="pressed" from="GameManager/Overworld/rooms/room3/Button" to="GameManager/Overworld" method="_goto_room3"]
