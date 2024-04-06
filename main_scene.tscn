@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://23ckc4wtlpgq"]
 
 [ext_resource type="Script" path="res://GameManager.gd" id="1_wcjfa"]
-[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="2_y2vk5"]
+[ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_gry4f"]
 [ext_resource type="Script" path="res://Overworld.gd" id="3_es814"]
 [ext_resource type="Texture2D" uid="uid://baaldyaty47k6" path="res://test asset/housebackgroundgreyscale-2.png" id="4_gx1j3"]
 [ext_resource type="Texture2D" uid="uid://cscg7jxn81egx" path="res://test asset/test 23.png" id="5_t57vp"]
@@ -23,50 +23,51 @@ point_count = 5
 
 [node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("overworld")]
 script = ExtResource("1_wcjfa")
-overworld = NodePath("../Overworld")
+overworld = NodePath("Overworld")
 
 [node name="mainMenu" type="Sprite2D" parent="GameManager"]
-position = Vector2(557.25, 316.5)
-scale = Vector2(10.275, 5.63)
-texture = ExtResource("2_y2vk5")
+position = Vector2(580, 328.5)
+scale = Vector2(0.608051, 0.499624)
+texture = ExtResource("2_gry4f")
 
-[node name="Button" type="Button" parent="GameManager"]
+[node name="menuButton" type="Button" parent="GameManager"]
 offset_left = 81.0
 offset_top = 77.0
 offset_right = 995.0
 offset_bottom = 529.0
 
-[node name="Overworld" type="Node2D" parent="." node_paths=PackedStringArray("room1", "room2")]
+[node name="Overworld" type="Node2D" parent="GameManager" node_paths=PackedStringArray("room1", "room2")]
+visible = false
 script = ExtResource("3_es814")
 room1 = NodePath("")
 room2 = NodePath("rooms/room2")
 
-[node name="Sprite2D" type="Sprite2D" parent="Overworld"]
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld"]
 scale = Vector2(0.361944, 0.367919)
 texture = ExtResource("4_gx1j3")
 centered = false
 
-[node name="Sprite2D" type="Sprite2D" parent="Overworld/Sprite2D"]
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/Sprite2D"]
 
-[node name="startPoint" type="Node2D" parent="Overworld"]
+[node name="startPoint" type="Node2D" parent="GameManager/Overworld"]
 position = Vector2(633, 298)
 
-[node name="Sprite2D" type="Sprite2D" parent="Overworld/startPoint"]
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/startPoint"]
 visible = false
 scale = Vector2(0.29, 0.29)
 texture = ExtResource("5_t57vp")
 
-[node name="Player" type="Sprite2D" parent="Overworld"]
+[node name="Player" type="Sprite2D" parent="GameManager/Overworld"]
 position = Vector2(693, 389)
 scale = Vector2(0.484375, 0.484375)
 texture = ExtResource("6_o8i6n")
 
-[node name="rooms" type="Node2D" parent="Overworld"]
+[node name="rooms" type="Node2D" parent="GameManager/Overworld"]
 
-[node name="room1" type="Node2D" parent="Overworld/rooms"]
+[node name="room1" type="Node2D" parent="GameManager/Overworld/rooms"]
 position = Vector2(380.495, 203.605)
 
-[node name="Button" type="Button" parent="Overworld/rooms/room1"]
+[node name="Button" type="Button" parent="GameManager/Overworld/rooms/room1"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -77,23 +78,23 @@ offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="room1path" type="Path2D" parent="Overworld/rooms/room1"]
+[node name="room1path" type="Path2D" parent="GameManager/Overworld/rooms/room1"]
 position = Vector2(18.6474, -12.3784)
 scale = Vector2(0.356839, 0.537839)
 curve = SubResource("Curve2D_45jvw")
 
-[node name="room1pathfollow2D" type="PathFollow2D" parent="Overworld/rooms/room1/room1path"]
+[node name="room1pathfollow2D" type="PathFollow2D" parent="GameManager/Overworld/rooms/room1/room1path"]
 position = Vector2(703, 216)
 rotation = 2.63186
 
-[node name="Sprite2D" type="Sprite2D" parent="Overworld/rooms/room1/room1path/room1pathfollow2D"]
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/rooms/room1/room1path/room1pathfollow2D"]
 visible = false
 texture = ExtResource("5_t57vp")
 
-[node name="room2" type="Node2D" parent="Overworld/rooms"]
+[node name="room2" type="Node2D" parent="GameManager/Overworld/rooms"]
 position = Vector2(760.99, 407.21)
 
-[node name="Button" type="Button" parent="Overworld/rooms/room2"]
+[node name="Button" type="Button" parent="GameManager/Overworld/rooms/room2"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -104,19 +105,19 @@ offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="room2path" type="Path2D" parent="Overworld/rooms/room2"]
+[node name="room2path" type="Path2D" parent="GameManager/Overworld/rooms/room2"]
 curve = SubResource("Curve2D_nqi0x")
 
-[node name="room2pathfollow2D" type="PathFollow2D" parent="Overworld/rooms/room2/room2path"]
+[node name="room2pathfollow2D" type="PathFollow2D" parent="GameManager/Overworld/rooms/room2/room2path"]
 position = Vector2(-114.99, -100.21)
 rotation = 2.11645
 scale = Vector2(0.407295, 0.500715)
 skew = 0.345
 
-[node name="Sprite2D" type="Sprite2D" parent="Overworld/rooms/room2/room2path/room2pathfollow2D"]
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/rooms/room2/room2path/room2pathfollow2D"]
 visible = false
 texture = ExtResource("5_t57vp")
 
-[connection signal="pressed" from="GameManager/Button" to="GameManager" method="_progress_state"]
-[connection signal="pressed" from="Overworld/rooms/room1/Button" to="Overworld" method="_goto_room1"]
-[connection signal="pressed" from="Overworld/rooms/room2/Button" to="Overworld" method="_goto_room2"]
+[connection signal="pressed" from="GameManager/menuButton" to="GameManager" method="_progress_state"]
+[connection signal="pressed" from="GameManager/Overworld/rooms/room1/Button" to="GameManager/Overworld" method="_goto_room1"]
+[connection signal="pressed" from="GameManager/Overworld/rooms/room2/Button" to="GameManager/Overworld" method="_goto_room2"]

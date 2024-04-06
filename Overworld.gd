@@ -30,8 +30,9 @@ func _process(delta):
   move_node.set_progress_ratio(move_node.get_progress_ratio() + delta)
   player.set_global_position(move_node.get_global_position())
   if(move_node.get_progress_ratio()>=0.95):
-   moving = false;
-  print(player.get_position())
+   move_node.set_progress_ratio(0.0)
+   moving = false
+   player.set_position(start_pos)
   pass 
 
 
