@@ -1,33 +1,58 @@
-[gd_scene load_steps=2 format=3 uid="uid://ne1xqtpdk57e"]
+[gd_scene load_steps=4 format=3 uid="uid://ne1xqtpdk57e"]
+
+[ext_resource type="Script" path="res://Textbox.gd" id="1_hy66s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jelqp"]
 bg_color = Color(0.0509804, 0.0509804, 0.0509804, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8flg"]
+bg_color = Color(0.152941, 0.152941, 0.152941, 1)
+
 [node name="Li_Test" type="Node2D"]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="Textbox" type="CanvasLayer" parent="."]
+script = ExtResource("1_hy66s")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="TextboxContainer" type="MarginContainer" parent="Textbox"]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -285.0
+offset_top = -289.0
+offset_right = -8.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
+metadata/_edit_group_ = true
 
-[node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer"]
+[node name="Panel" type="Panel" parent="Textbox/TextboxContainer"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jelqp")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/Panel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="MarginContainer" type="MarginContainer" parent="Textbox/TextboxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 25
+
+[node name="Panel" type="Panel" parent="Textbox/TextboxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y8flg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Textbox/TextboxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Textbox/TextboxContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_constants/line_spacing = -9
+theme_override_font_sizes/font_size = 30
+text = " Long Text!!!!!"
+autowrap_mode = 1
+clip_text = true

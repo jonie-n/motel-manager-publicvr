@@ -7,9 +7,9 @@
 
 [sub_resource type="Curve2D" id="Curve2D_by17y"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 312, 151, 0, 0, 0, 0, 2, 6)
+"points": PackedVector2Array(62.7676, 24.5407, -62.7676, -24.5407, 312, 151, 0, 0, 0, 0, 138.909, -10.6554, 0, 0, 0, 0, -92.858, 126.507)
 }
-point_count = 2
+point_count = 3
 
 [node name="DexTest" type="Node2D"]
 
@@ -47,11 +47,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="room1path" type="Path2D" parent="Overworld/rooms/room1"]
+position = Vector2(-0.0451612, -0.124138)
+scale = Vector2(1.02258, 1.02069)
 curve = SubResource("Curve2D_by17y")
 
 [node name="room1pathfollow2D" type="PathFollow2D" parent="Overworld/rooms/room1/room1path"]
 position = Vector2(312, 151)
-rotation = -2.70408
+rotation = -2.76889
 
 [node name="Sprite2D" type="Sprite2D" parent="Overworld/rooms/room1/room1path/room1pathfollow2D"]
 visible = false

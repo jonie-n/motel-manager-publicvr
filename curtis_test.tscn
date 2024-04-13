@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyl1mvkpidej4"]
+
+[ext_resource type="Script" path="res://Overworld.gd" id="1_mdn4t"]
+[ext_resource type="Texture2D" uid="uid://baaldyaty47k6" path="res://test asset/housebackgroundgreyscale-2.png" id="2_rikkm"]
+[ext_resource type="Texture2D" uid="uid://cscg7jxn81egx" path="res://test asset/test 23.png" id="2_vl5w2"]
+[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="4_i2op7"]
+[ext_resource type="Texture2D" uid="uid://bdijbyhgls5gd" path="res://test asset/mooseoverworld.png" id="4_mf82y"]
+
+[sub_resource type="Curve2D" id="Curve2D_by17y"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 703, 216, 0, 0, 0, 0, 448, 364, 0, 0, 0, 0, 206, 316, 0, 0, 0, 0, 52, 112, 0, 0, 0, 0, 15, 10)
+}
+point_count = 5
+
+[node name="CurtisTest" type="Node2D"]
+
+[node name="Overworld" type="Node2D" parent="." node_paths=PackedStringArray("room1")]
+script = ExtResource("1_mdn4t")
+room1 = NodePath("rooms/room1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Overworld"]
+texture = ExtResource("2_rikkm")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Overworld/Sprite2D"]
+
+[node name="startPoint" type="Node2D" parent="Overworld"]
+position = Vector2(1762, 802)
+
+[node name="Sprite2D" type="Sprite2D" parent="Overworld/startPoint"]
+visible = false
+position = Vector2(-129, -7)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("2_vl5w2")
+
+[node name="Player" type="Sprite2D" parent="Overworld"]
+position = Vector2(875, 450)
+scale = Vector2(0.484375, 0.484375)
+texture = ExtResource("4_mf82y")
+
+[node name="rooms" type="Node2D" parent="Overworld"]
+
+[node name="22" type="Sprite2D" parent="Overworld/rooms"]
+visible = false
+position = Vector2(1068, 599)
+texture = ExtResource("4_i2op7")
+
+[node name="room1" type="Node2D" parent="Overworld/rooms"]
+position = Vector2(1068, 599)
+
+[node name="Button" type="Button" parent="Overworld/rooms/room1"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -74.0
+offset_right = 56.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room1path" type="Path2D" parent="Overworld/rooms/room1"]
+position = Vector2(9, -17)
+curve = SubResource("Curve2D_by17y")
+
+[node name="room1pathfollow2D" type="PathFollow2D" parent="Overworld/rooms/room1/room1path"]
+position = Vector2(703, 216)
+rotation = 2.61572
+
+[node name="Sprite2D" type="Sprite2D" parent="Overworld/rooms/room1/room1path/room1pathfollow2D"]
+visible = false
+texture = ExtResource("2_vl5w2")
+
+[connection signal="pressed" from="Overworld/rooms/room1/Button" to="Overworld" method="_goto_room1"]

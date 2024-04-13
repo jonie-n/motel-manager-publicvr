@@ -1,3 +1,140 @@
-[gd_scene format=3 uid="uid://24v2i5lmknxy"]
+[gd_scene load_steps=5 format=3 uid="uid://c0pyhxeidf31n"]
 
-[node name="tifftest" type="Node2D"]
+[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="1_hytao"]
+[ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
+
+[sub_resource type="SystemFont" id="SystemFont_erbgn"]
+font_names = PackedStringArray("Impact")
+subpixel_positioning = 0
+
+[sub_resource type="SystemFont" id="SystemFont_wb6ha"]
+font_names = PackedStringArray("Impact")
+font_weight = 375
+
+[node name="menutest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jbooo")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Node"]
+layout_direction = 2
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 345.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 900
+alignment = 1
+
+[node name="Seperator4" type="Control" parent="Node/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Exit_Credits" type="Button" parent="Node/HBoxContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_erbgn")
+theme_override_font_sizes/font_size = 38
+text = "Exit Credits
+"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_hytao")
+
+[node name="ColorRect" type="ColorRect" parent="TextureRect"]
+custom_minimum_size = Vector2(1900.14, 1000)
+layout_mode = 0
+offset_top = 2.0
+offset_right = 1923.0
+offset_bottom = 1083.0
+color = Color(0.780392, 0.984314, 0.678431, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 190
+
+[node name="Seperator2" type="Control" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_wb6ha")
+theme_override_font_sizes/font_size = 100
+text = "Motel Manager"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_direction = 2
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Seperator4" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Start_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_erbgn")
+theme_override_font_sizes/font_size = 38
+text = "Start Game"
+
+[node name="Exit_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_erbgn")
+theme_override_font_sizes/font_size = 38
+text = "Exit Game"
+
+[node name="Credits_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 75)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_erbgn")
+theme_override_font_sizes/font_size = 38
+text = "Credits"
+
+[node name="TextEdit" type="TextEdit" parent="."]
+visible = false
+layout_mode = 2
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_colors/background_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "							CREDITS:
+				Brown RISD Game Dev
+
+							among us
+							      sus"

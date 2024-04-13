@@ -1,18 +1,168 @@
-[gd_scene load_steps=3 format=3 uid="uid://23ckc4wtlpgq"]
+[gd_scene load_steps=11 format=3 uid="uid://23ckc4wtlpgq"]
 
 [ext_resource type="Script" path="res://GameManager.gd" id="1_wcjfa"]
-[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="2_y2vk5"]
+[ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_gry4f"]
+[ext_resource type="Script" path="res://Overworld.gd" id="3_es814"]
+[ext_resource type="Texture2D" uid="uid://baaldyaty47k6" path="res://test asset/housebackgroundgreyscale-2.png" id="4_gx1j3"]
+[ext_resource type="Texture2D" uid="uid://cscg7jxn81egx" path="res://test asset/test 23.png" id="5_t57vp"]
+[ext_resource type="Texture2D" uid="uid://bdijbyhgls5gd" path="res://test asset/mooseoverworld.png" id="6_o8i6n"]
+[ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="7_n1lwe"]
+
+[sub_resource type="Curve2D" id="Curve2D_45jvw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 703, 216, 0, 0, 0, 0, 571.288, 289.628, 0, 0, 0, 0, 333.085, 319.377, 0, 0, 0, 0, 215.385, 282.191, 0, 0, 0, 0, 118.717, 163.931, 0, 0, 0, 0, 5.20569, 133.448, 0, 0, 0, 0, -62.0516, 75.8097)
+}
+point_count = 7
+
+[sub_resource type="Curve2D" id="Curve2D_nqi0x"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -114.99, -100.21, 0, 0, 0, 0, -148.99, -44.21, 0, 0, 0, 0, -153.99, 102.79, 0, 0, 0, 0, -269.99, 96.79, 0, 0, 0, 0, -269.99, 70.79)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_svx8r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -14.881, -12.8049, 0, 0, 0, 0, -62.5, 19.5122, 0, 0, 0, 0, -67.8572, -93.2927, 0, 0, 0, 0, -33.9286, -117.683, 0, 0, 0, 0, 51.1904, -124.39, 0, 0, 0, 0, 105.357, -187.805)
+}
+point_count = 6
 
 [node name="MAIN_SCENE" type="Node2D"]
 
-[node name="GameManager" type="Node2D" parent="."]
+[node name="GameManager" type="Node2D" parent="." node_paths=PackedStringArray("overworld", "testSprite")]
+scale = Vector2(1.68, 1.64)
 script = ExtResource("1_wcjfa")
+overworld = NodePath("Overworld")
+testSprite = NodePath("Node2D")
 
 [node name="mainMenu" type="Sprite2D" parent="GameManager"]
-texture = ExtResource("2_y2vk5")
+position = Vector2(580, 328.5)
+scale = Vector2(0.608051, 0.499624)
+texture = ExtResource("2_gry4f")
 
-[node name="Button" type="Button" parent="GameManager"]
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="menuButton" type="Button" parent="GameManager"]
+offset_left = 81.0
+offset_top = 77.0
+offset_right = 995.0
+offset_bottom = 529.0
 
-[connection signal="pressed" from="GameManager/Button" to="GameManager" method="_progress_state"]
+[node name="Overworld" type="Node2D" parent="GameManager" node_paths=PackedStringArray("room1", "room2", "room3")]
+script = ExtResource("3_es814")
+room1 = NodePath("rooms/room1")
+room2 = NodePath("rooms/room2")
+room3 = NodePath("rooms/room3")
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld"]
+scale = Vector2(0.361944, 0.367919)
+texture = ExtResource("4_gx1j3")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/Sprite2D"]
+
+[node name="startPoint" type="Node2D" parent="GameManager/Overworld"]
+position = Vector2(633, 298)
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/startPoint"]
+visible = false
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("5_t57vp")
+
+[node name="Player" type="Sprite2D" parent="GameManager/Overworld"]
+position = Vector2(693, 389)
+scale = Vector2(0.484375, 0.484375)
+texture = ExtResource("6_o8i6n")
+
+[node name="rooms" type="Node2D" parent="GameManager/Overworld"]
+
+[node name="room1" type="Node2D" parent="GameManager/Overworld/rooms"]
+position = Vector2(380.495, 203.605)
+
+[node name="Button" type="Button" parent="GameManager/Overworld/rooms/room1"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -18.0
+offset_right = 44.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room1path" type="Path2D" parent="GameManager/Overworld/rooms/room1"]
+position = Vector2(18.6474, -12.3784)
+scale = Vector2(0.356839, 0.537839)
+curve = SubResource("Curve2D_45jvw")
+
+[node name="room1pathfollow2D" type="PathFollow2D" parent="GameManager/Overworld/rooms/room1/room1path"]
+position = Vector2(703, 216)
+rotation = 2.63186
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/rooms/room1/room1path/room1pathfollow2D"]
+visible = false
+texture = ExtResource("5_t57vp")
+
+[node name="room2" type="Node2D" parent="GameManager/Overworld/rooms"]
+position = Vector2(760.99, 407.21)
+
+[node name="Button" type="Button" parent="GameManager/Overworld/rooms/room2"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -307.0
+offset_top = 41.0
+offset_right = -232.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room2path" type="Path2D" parent="GameManager/Overworld/rooms/room2"]
+curve = SubResource("Curve2D_nqi0x")
+
+[node name="room2pathfollow2D" type="PathFollow2D" parent="GameManager/Overworld/rooms/room2/room2path"]
+position = Vector2(-114.99, -100.21)
+rotation = 2.11645
+scale = Vector2(0.407295, 0.500715)
+skew = 0.345
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/rooms/room2/room2path/room2pathfollow2D"]
+visible = false
+texture = ExtResource("5_t57vp")
+
+[node name="room3" type="Node2D" parent="GameManager/Overworld/rooms"]
+position = Vector2(654.167, 320.732)
+
+[node name="Button" type="Button" parent="GameManager/Overworld/rooms/room3"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 67.8572
+offset_top = -217.683
+offset_right = 142.857
+offset_bottom = -168.683
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="room3path" type="Path2D" parent="GameManager/Overworld/rooms/room3"]
+curve = SubResource("Curve2D_svx8r")
+
+[node name="room2pathfollow2D" type="PathFollow2D" parent="GameManager/Overworld/rooms/room3/room3path"]
+position = Vector2(-14.881, -12.8049)
+rotation = 2.54533
+scale = Vector2(0.407295, 0.500715)
+skew = 0.345
+
+[node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/rooms/room3/room3path/room2pathfollow2D"]
+visible = false
+texture = ExtResource("5_t57vp")
+
+[node name="Node2D" type="Node2D" parent="GameManager"]
+visible = false
+
+[node name="Amongus" type="Sprite2D" parent="GameManager/Node2D"]
+position = Vector2(595, 366)
+texture = ExtResource("7_n1lwe")
+
+[connection signal="pressed" from="GameManager/menuButton" to="GameManager" method="_progress_stuff"]
+[connection signal="progess_state" from="GameManager/Overworld" to="GameManager" method="_progress_state"]
+[connection signal="pressed" from="GameManager/Overworld/rooms/room1/Button" to="GameManager/Overworld" method="_goto_room1"]
+[connection signal="pressed" from="GameManager/Overworld/rooms/room2/Button" to="GameManager/Overworld" method="_goto_room2"]
+[connection signal="pressed" from="GameManager/Overworld/rooms/room3/Button" to="GameManager/Overworld" method="_goto_room3"]
