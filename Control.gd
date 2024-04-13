@@ -13,4 +13,14 @@ func _process(delta):
 
 func _on_button_pressed():
 	var scroll_speed = 100
-	background.rect_position.y += scroll_speed
+	#background.rect_position.x += scroll_speed
+	##
+	var new_x = background.position.x + scroll_speed
+	background.position.x = new_x
+	
+	#get_node("Control/MarginContainer/TextureRec").(new_position)
+	#
+	#
+	#var new_x = background.rect_position.x + scroll_speed
+	#var new_position = Vector2(new_x,background.rect_position.y)
+	#get_node("Control/MarginContainer/TextureRec").rect_position = new_position
