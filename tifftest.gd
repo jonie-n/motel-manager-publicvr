@@ -4,6 +4,8 @@ extends Control
 @onready var start_button = $MarginContainer/HBoxContainer/VBoxContainer/Start_Button as Button
 @onready var exit_button = $MarginContainer/HBoxContainer/VBoxContainer/Exit_Button as Button
 @onready var credit_button = $MarginContainer/HBoxContainer/VBoxContainer/Credits_Button as BaseButton
+@onready var exit_credit_button = $Node/HBoxContainer/VBoxContainer/Exit_Credits as BaseButton
+
 #this is the start scene that opens when the start_button is pressed
 @onready var start_scene = preload("res://main_scene.tscn");
 @onready var credits_text = $TextEdit;
@@ -23,6 +25,7 @@ func on_exit_pressed() -> void:
 	
 func on_credit_pressed() -> void:
 	credits_text.visible = true;
+	exit_credit_button.visible = true;
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
