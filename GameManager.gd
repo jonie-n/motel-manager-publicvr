@@ -2,6 +2,7 @@ extends Node
 
 var current_scene = null
 var progress_tracker = 0
+var room_order = 1
 var tracker = [false, false, false]
 
 var menu
@@ -31,15 +32,24 @@ func _progress_stuff():
 	_progress_state(0)
 
 func _progress_state(room):
-	progress_tracker += 1
+	if (progress_tracker !=0):
+		if room == room_order:
+			print("correct!")
+			if room != 0:
+				tracker[room - 1] = true
+			progress_tracker += 1
+			room_order += 1
+		else:
+			print("out of order!")
+	else:
+		progress_tracker += 1
 	print(progress_tracker)
 	if progress_tracker >= 1:
 		print("overworld")
 		overworld.show()
 		menu.hide()
 		menuButton.hide()
-		if room != 0:
-			tracker[room - 1] = true
+		
 	var check_rooms = true
 	for n in range(tracker.size()):
 		if tracker[n] == false:
