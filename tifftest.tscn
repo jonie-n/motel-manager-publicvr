@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://c0pyhxeidf31n"]
+[gd_scene load_steps=5 format=3 uid="uid://24v2i5lmknxy"]
 
 [ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="1_hytao"]
 [ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
