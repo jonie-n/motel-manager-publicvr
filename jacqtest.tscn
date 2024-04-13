@@ -24,9 +24,10 @@ func _process(delta):
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78h4s"]
-size = Vector2(142, 218)
+size = Vector2(63.6563, 137.147)
 
 [node name="jacqtest" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-199.0]
 
 [node name="hotel_background" type="TextureRect" parent="."]
 offset_left = -317.0
@@ -62,14 +63,16 @@ script = ExtResource("6_wklwa")
 [node name="platform" type="CollisionShape2D" parent="drag_area"]
 script = SubResource("GDScript_jotij")
 
-[node name="rectangle" type="TextureRect" parent="drag_area"]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="rectangle" type="TextureRect" parent="drag_area/platform"]
+offset_left = 42.0
+offset_top = 390.0
+offset_right = 218.0
+offset_bottom = 587.0
 
 [node name="object" type="Node2D" parent="."]
 script = ExtResource("8_o6hx2")
 
-[node name="Sprite2D" type="Sprite2D" parent="object"]
+[node name="terraria_guy" type="Sprite2D" parent="object"]
 position = Vector2(122, 483)
 scale = Vector2(0.244178, 0.223708)
 texture = ExtResource("9_ff3uf")
@@ -78,7 +81,8 @@ texture = ExtResource("9_ff3uf")
 scale = Vector2(1.4977, 1.35011)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="object/Area2D"]
-position = Vector2(672.365, 317.012)
+position = Vector2(711.537, 357.439)
+scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_78h4s")
 
 [connection signal="pressed" from="plant_button" to="plant_button" method="_on_pressed"]
