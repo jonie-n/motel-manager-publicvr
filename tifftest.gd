@@ -31,7 +31,6 @@ func on_credit_pressed() -> void:
 func on_exit_credits_pressed() -> void:
 	exit_credit_button.visible = false;
 	credits_text.visible = false;
-
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

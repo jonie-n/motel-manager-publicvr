@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dbmiwgvp4ha4q"]
+[gd_scene load_steps=11 format=3 uid="uid://bemotuw3tsbc4"]
 
 [ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="1_lwbbu"]
 [ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="2_fjprj"]
@@ -82,7 +82,6 @@ scale = Vector2(1.4977, 1.35011)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="object/Area2D"]
 position = Vector2(711.537, 357.439)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_78h4s")
 
 [connection signal="pressed" from="plant_button" to="plant_button" method="_on_pressed"]

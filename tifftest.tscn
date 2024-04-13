@@ -1,18 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://c0pyhxeidf31n"]
+[gd_scene load_steps=4 format=3 uid="uid://c0pyhxeidf31n"]
 
-[ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="1_hytao"]
 [ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
 [ext_resource type="FontFile" uid="uid://d225uw5rxj1ex" path="res://AmaticSC-Regular.ttf" id="3_dyegm"]
-
-[sub_resource type="SystemFont" id="SystemFont_wb6ha"]
-font_names = PackedStringArray("Impact")
-font_weight = 375
+[ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="3_unhax"]
 
 [node name="menutest" type="Control"]
 layout_mode = 3
-anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 1.241
+offset_right = -39.0
+offset_bottom = -1.28006
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jbooo")
@@ -49,44 +46,24 @@ text = "Exit Credits
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_hytao")
-
-[node name="ColorRect" type="ColorRect" parent="TextureRect"]
-custom_minimum_size = Vector2(1900.14, 1000)
-layout_mode = 0
-offset_top = 2.0
-offset_right = 1923.0
-offset_bottom = 1083.0
-color = Color(0.780392, 0.984314, 0.678431, 1)
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 1926.0
+offset_bottom = 1077.0
+texture = ExtResource("3_unhax")
+expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1138.0
+offset_top = 180.0
+offset_right = 32.0
+offset_bottom = -180.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
-theme_override_constants/separation = 190
-
-[node name="Seperator2" type="Control" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = SubResource("SystemFont_wb6ha")
-theme_override_font_sizes/font_size = 100
-text = "Motel Manager"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
 layout_direction = 2
@@ -95,6 +72,8 @@ alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
 theme_override_constants/separation = 40
 alignment = 1
 
@@ -122,13 +101,14 @@ theme_override_fonts/font = ExtResource("3_dyegm")
 theme_override_font_sizes/font_size = 38
 text = "Credits"
 
-[node name="TextEdit" type="TextEdit" parent="."]
+[node name="CreditsText" type="TextEdit" parent="."]
 visible = false
 layout_mode = 2
 offset_right = 1920.0
 offset_bottom = 1080.0
 theme_override_colors/background_color = Color(1, 1, 1, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_dyegm")
 theme_override_font_sizes/font_size = 100
 text = "							CREDITS:
 				Brown RISD Game Dev

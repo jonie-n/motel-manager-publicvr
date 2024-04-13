@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dmapw5fsqvmwj"]
+[gd_scene load_steps=6 format=3 uid="uid://dxl73rt0d8bow"]
 
 [ext_resource type="Script" path="res://Overworld.gd" id="1_he0v3"]
 [ext_resource type="Texture2D" uid="uid://b3dne6x17pucl" path="res://icon.svg" id="1_ydb8e"]
