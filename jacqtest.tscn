@@ -1,20 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://dbmiwgvp4ha4q"]
+[gd_scene load_steps=8 format=3 uid="uid://dbmiwgvp4ha4q"]
 
 [ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="1_lwbbu"]
 [ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="2_fjprj"]
 [ext_resource type="Script" path="res://plant_button.gd" id="3_782ei"]
 [ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="4_pocmm"]
 [ext_resource type="Script" path="res://amongus_button.gd" id="5_nujmq"]
-[ext_resource type="Script" path="res://drag_area.gd" id="6_wklwa"]
-[ext_resource type="Script" path="res://object.gd" id="8_o6hx2"]
+[ext_resource type="Script" path="res://drag_utilities.gd" id="7_qfkyi"]
 [ext_resource type="Texture2D" uid="uid://ks2g4jjtk3hs" path="res://test asset/terraria.png" id="9_ff3uf"]
-[ext_resource type="Script" path="res://TextureRect.gd" id="9_nkb8l"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2cpx"]
-size = Vector2(96, 174.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_78h4s"]
-size = Vector2(65.8803, 137.147)
 
 [node name="jacqtest" type="Node2D"]
 metadata/_edit_vertical_guides_ = [-199.0]
@@ -47,40 +39,7 @@ scale = Vector2(0.326503, 0.37521)
 texture_normal = ExtResource("4_pocmm")
 script = ExtResource("5_nujmq")
 
-[node name="drag_area" type="StaticBody2D" parent="." groups=["droppable"]]
-visible = false
-script = ExtResource("6_wklwa")
-
-[node name="platform" type="CollisionShape2D" parent="drag_area"]
-position = Vector2(1124, 486.25)
-shape = SubResource("RectangleShape2D_q2cpx")
-
-[node name="ColorRect" type="ColorRect" parent="drag_area"]
-offset_left = 1076.0
-offset_top = 397.0
-offset_right = 1173.0
-offset_bottom = 573.0
-
-[node name="object" type="Node2D" parent="."]
-visible = false
-script = ExtResource("8_o6hx2")
-
-[node name="terraria_guy" type="Sprite2D" parent="object"]
-position = Vector2(122, 483)
-scale = Vector2(0.244178, 0.223708)
-texture = ExtResource("9_ff3uf")
-script = ExtResource("8_o6hx2")
-
-[node name="Area2D" type="Area2D" parent="object"]
-position = Vector2(6.99998, 3.00002)
-scale = Vector2(1.4977, 1.35011)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="object/Area2D"]
-position = Vector2(74.558, 354.786)
-scale = Vector2(1, 1)
-shape = SubResource("RectangleShape2D_78h4s")
-
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="drag_from" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(40, 40)
 offset_left = 91.0
 offset_top = 298.0
@@ -88,9 +47,9 @@ offset_right = 284.0
 offset_bottom = 595.0
 texture = ExtResource("9_ff3uf")
 expand_mode = 1
-script = ExtResource("9_nkb8l")
+script = ExtResource("7_qfkyi")
 
-[node name="Panel" type="Panel" parent="TextureRect"]
+[node name="Panel" type="Panel" parent="drag_from"]
 visible = false
 show_behind_parent = true
 layout_mode = 0
@@ -100,16 +59,16 @@ offset_right = 181.0
 offset_bottom = 295.0
 mouse_filter = 2
 
-[node name="TextureRect2" type="TextureRect" parent="."]
+[node name="drag_to" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(40, 40)
 offset_left = 999.0
 offset_top = 295.0
 offset_right = 1192.0
 offset_bottom = 592.0
 expand_mode = 1
-script = ExtResource("9_nkb8l")
+script = ExtResource("7_qfkyi")
 
-[node name="Panel" type="ColorRect" parent="TextureRect2"]
+[node name="Panel" type="ColorRect" parent="drag_to"]
 show_behind_parent = true
 layout_mode = 0
 offset_left = 10.0
@@ -122,7 +81,3 @@ color = Color(1, 1, 1, 0.317647)
 [connection signal="pressed" from="plant_button" to="plant_button" method="_on_pressed"]
 [connection signal="pressed" from="amongus_button" to="plant_button" method="_on_amongus_button_pressed"]
 [connection signal="pressed" from="amongus_button" to="amongus_button" method="_on_pressed"]
-[connection signal="body_entered" from="object/Area2D" to="object" method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="object/Area2D" to="object" method="_on_area_2d_body_exited"]
-[connection signal="mouse_entered" from="object/Area2D" to="object" method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="object/Area2D" to="object" method="_on_area_2d_mouse_exited"]
