@@ -48,10 +48,10 @@ func _input(event):
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if textbox_container.visible:
 				current_conversation += 1
-				show_character()
 				if current_conversation < len(task):
 					var display_text = task[current_conversation]["character"] + ":" + task[current_conversation]["text"]
 					add_text("")
+					show_character()
 					add_text(display_text)
 				else:
 					print("should move to next scene")

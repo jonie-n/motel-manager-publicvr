@@ -12,6 +12,7 @@ func _ready():
 	character3.hide()
 	room_background.hide()
 	textbox.hide()
+	textbox.set_process_input(false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -19,6 +20,8 @@ func _process(delta):
 
 func _on_room_trigger_pressed():
 	textbox.show()
+	textbox.set_process_input(true)
+	room_background.show()
 	$room_trigger.hide()
 	
 func show_character1():
