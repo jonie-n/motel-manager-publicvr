@@ -1,10 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://24v2i5lmknxy"]
+[gd_scene load_steps=5 format=3 uid="uid://c0pyhxeidf31n"]
 
 [ext_resource type="Texture2D" uid="uid://cfqxj0ccj3svv" path="res://test asset/test image.png" id="1_hytao"]
 [ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
 
 [sub_resource type="SystemFont" id="SystemFont_erbgn"]
 font_names = PackedStringArray("Impact")
+subpixel_positioning = 0
 
 [sub_resource type="SystemFont" id="SystemFont_wb6ha"]
 font_names = PackedStringArray("Impact")
@@ -34,7 +35,7 @@ alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Node/HBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 900
 alignment = 1
 
 [node name="Seperator4" type="Control" parent="Node/HBoxContainer/VBoxContainer"]
@@ -46,7 +47,8 @@ custom_minimum_size = Vector2(200, 75)
 layout_mode = 2
 theme_override_fonts/font = SubResource("SystemFont_erbgn")
 theme_override_font_sizes/font_size = 38
-text = "Exit Game"
+text = "Exit Credits
+"
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -132,4 +134,7 @@ theme_override_colors/background_color = Color(1, 1, 1, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 100
 text = "							CREDITS:
-				Brown RISD Game Dev"
+				Brown RISD Game Dev
+
+							among us
+							      sus"

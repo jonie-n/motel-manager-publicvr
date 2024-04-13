@@ -15,6 +15,7 @@ func _ready():
 	start_button.button_down.connect(on_start_pressed)
 	exit_button.button_down.connect(on_exit_pressed)
 	credit_button.button_down.connect(on_credit_pressed)
+	exit_credit_button.button_down.connect(on_exit_credits_pressed)
 	
 
 func on_start_pressed() -> void:
@@ -26,6 +27,11 @@ func on_exit_pressed() -> void:
 func on_credit_pressed() -> void:
 	credits_text.visible = true;
 	exit_credit_button.visible = true;
+	
+func on_exit_credits_pressed() -> void:
+	exit_credit_button.visible = false;
+	credits_text.visible = false;
+
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
