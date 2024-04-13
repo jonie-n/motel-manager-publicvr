@@ -1,5 +1,5 @@
 extends CanvasLayer
-const CHAR_READ_RATE = 4
+const CHAR_READ_RATE = 30
 
 @onready var textbox_container = $TextboxContainer
 @onready var label = $TextboxContainer/MarginContainer/HBoxContainer/Label
@@ -27,7 +27,7 @@ var current_conversation = -1
 func _ready():
 	hide_textbox()
 	add_text("initial text")
-	set_process_input(true)
+	#set_process_input(true)
 	
 func hide_textbox():
 	label.text = ""
@@ -46,21 +46,24 @@ func add_text(next_text):
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			current_conversation += 1
-			show_character()
-			if current_conversation < len(task):
-				var display_text = task[current_conversation]["character"] + ":" + task[current_conversation]["text"]
-				add_text(display_text)
-			else:
-				print("should move to next scene")
+			if textbox_container.visible:
+				current_conversation += 1
+				show_character()
+				if current_conversation < len(task):
+					var display_text = task[current_conversation]["character"] + ":" + task[current_conversation]["text"]
+					add_text("")
+					add_text(display_text)
+				else:
+					print("should move to next scene")
 
 func show_character():
 	var current_dialogue = task[current_conversation]
 	var character_name = current_dialogue["character"]
+	var parent = get_parent()
 
 	if character_name == "Lillie":
-		print("show Lillie")
+		parent.show_character1()
 	elif character_name == "Moose":
-		print("show Moose")
+		parent.show_character2()
 	elif character_name == "Tad":
-		print("show Tad")
+		parent.show_character3()
