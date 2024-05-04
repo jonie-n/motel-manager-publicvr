@@ -8,7 +8,7 @@ extends Control
 
 #this is the start scene that opens when the start_button is pressed
 @onready var start_scene = preload("res://main_scene.tscn");
-@onready var credits_text = $TextEdit;
+@onready var credits_text = $CreditsText;
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
