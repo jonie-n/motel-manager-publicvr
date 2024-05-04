@@ -5,6 +5,8 @@ var progress_tracker = 0
 var room_order = 1
 var tracker = [false, false, false]
 
+signal start_room(room, status)
+
 var menu
 var menuButton
 
@@ -28,15 +30,6 @@ func _process(delta):
 	
 	pass
 
-#TO-DO: make these functional so they don't interfere with minigames
-func _hide_buttons():
-	
-	pass
-
-func _show_buttons():
-	
-	pass
-
 func _progress_stuff():
 	#TO-DO: add opening cutscene code here, then once it is done, progress state
 	_progress_state(0)
@@ -45,27 +38,30 @@ func _progress_stuff():
 func _progress_state(room):
 	#if it is not in the main menu rn
 	if (progress_tracker !=0):
-		#if the  room is selected in right order
-		if room == room_order:
-			#TO-DO: START CORRECT SPEECH AND MINIGAME, STOP THIS UNTIL IT'S DONE
-			#this should be done so that it can recieve a number and a boolean,
-			#signifying which room is being visited, and if it is the correct order
-			#dworks since you will finish the minigame before you can leave room
-			print("correct!")
-			#advances trackers
-			if room != 0:
-				tracker[room - 1] = true
-			progress_tracker += 1
-			room_order += 1
-		else:
-			#TO-DO: show incorrect order text box
-			#same requirements as the last to-do 
-			print("out of order!")
+		overworld.hide()
+		if (room == 1) && (tracker[room] == false):
+			start_room.emit(0, false)
+		elif (room == 1) && (tracker[room] == true):
+			start_room.emit(1, false)
+		elif (room == 2) && (tracker[room] == false):
+			start_room.emit(2, false)
+		elif (room == 2) && (tracker[room] == true):
+			start_room.emit(3, false)
+		elif (room == 3) && (tracker[room] == false):
+			start_room.emit(4, false)
+		elif (room == 3) && (tracker[room] == true):
+			start_room.emit(5, false)
+		print("correct!")
+		#advances trackers
+		if room != 0:
+			tracker[room - 1] = true
+		progress_tracker += 1
+		room_order += 1
 	else:
 		#if in main menu, advance to overworld
 		progress_tracker += 1
 	print(progress_tracker)
-	if progress_tracker >= 1:
+	if progress_tracker == 1:
 		print("overworld")
 		overworld.show()
 		menu.hide()
@@ -82,4 +78,8 @@ func _progress_state(room):
 		testSprite.show()
 		overworld.hide()
 		
+	pass
+
+func _restart_overworld():
+	print("hello")
 	pass

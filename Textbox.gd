@@ -1,10 +1,13 @@
 extends CanvasLayer
-const CHAR_READ_RATE = 4
+const CHAR_READ_RATE = 30
 
+signal isFinish
 @onready var textbox_container = $TextboxContainer
 @onready var label = $TextboxContainer/MarginContainer/HBoxContainer/Label
 #not sure if this is the proper way to store the dialogues
-var task = [
+var tasks = [
+	#task index[0]
+	[
 	{"character": "Lillie", "text": "Good morning! 
 "},
 	{"character": "Moose", "text": "Good morning miss.
@@ -21,21 +24,39 @@ var task = [
 
 "},
 
+],
+	#task index 1
+	[],
+	#task index 2
+	[],
+	#task index 3
+	[],
+	#task index 4
+	[],
+	#task index 5
+	[]
 ]
+# the index of task starting from 0
+var current_task_index = 0
+# the current array that stores the character name and dialogues
+var current_room
+# the index of the conversation
 var current_conversation = -1
 
 func _ready():
 	hide_textbox()
 	add_text("initial text")
-	set_process_input(true)
-	
+	#set_process_input(true)
+
+# 
 func hide_textbox():
 	label.text = ""
 	textbox_container.hide()
 	
 func show_textbox():
 	textbox_container.show()
-	
+
+# prints the new text on the textbox
 func add_text(next_text):
 	var tween = create_tween()
 	label.text = next_text
@@ -43,24 +64,35 @@ func add_text(next_text):
 	var duration = len(next_text) * CHAR_READ_RATE
 	tween.tween_property(label, "visible_characters", len(next_text), len(next_text)*0.1)
 
+# on each click, get the current room, current conversation, and print the next text. 
 func _input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			current_conversation += 1
-			show_character()
-			if current_conversation < len(task):
-				var display_text = task[current_conversation]["character"] + ":" + task[current_conversation]["text"]
-				add_text(display_text)
-			else:
-				print("should move to next scene")
+			if textbox_container.visible:
+				current_room = tasks[current_task_index]
+				current_conversation += 1
+				if current_conversation < len(current_room):
+					var display_text = current_room[current_conversation]["character"] + ":" + current_room[current_conversation]["text"]
+					add_text("")
+					show_character()
+					add_text(display_text)
+				else:
+					print("should move to next scene, signal isFinish emitted")
+					emit_signal("isFinish")  # Emit the signal when dialogue ends
 
+# a switch to show the character accroding to the tasks dictionary
 func show_character():
-	var current_dialogue = task[current_conversation]
+	var current_dialogue = current_room[current_conversation]
 	var character_name = current_dialogue["character"]
+	var parent = get_parent()
 
 	if character_name == "Lillie":
-		print("show Lillie")
+		parent.show_character1()
 	elif character_name == "Moose":
-		print("show Moose")
+		parent.show_character2()
 	elif character_name == "Tad":
-		print("show Tad")
+		parent.show_character3()
+
+# sets the current number
+func set_room(room):
+	current_room = room
