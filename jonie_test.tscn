@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://cx7crx4qn55iu"]
+[gd_scene load_steps=3 format=3 uid="uid://c3cm3pore1w6t"]
 
 [ext_resource type="Script" path="res://Control.gd" id="1_7x060"]
 [ext_resource type="Texture2D" uid="uid://bsrtrhwoguouq" path="res://garf-today-1.jpg" id="2_rinp3"]

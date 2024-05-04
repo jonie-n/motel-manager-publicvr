@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://c0pyhxeidf31n"]
+[gd_scene load_steps=4 format=3 uid="uid://24v2i5lmknxy"]
 
 [ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
 [ext_resource type="FontFile" uid="uid://d225uw5rxj1ex" path="res://AmaticSC-Regular.ttf" id="3_dyegm"]

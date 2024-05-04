@@ -16,6 +16,7 @@ func _on_button_pressed():
 	#background.rect_position.x += scroll_speed
 	##
 	var new_x = background.position.x + scroll_speed
+	var new_position = Vector2(new_x,background.position.y)
 	background.position.x = new_x
 	
 	#get_node("Control/MarginContainer/TextureRec").(new_position)
