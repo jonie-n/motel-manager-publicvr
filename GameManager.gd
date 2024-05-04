@@ -5,6 +5,8 @@ var progress_tracker = 0
 var room_order = 1
 var tracker = [false, false, false]
 
+signal start_room(room, status)
+
 var menu
 var menuButton
 
@@ -30,7 +32,7 @@ func _process(delta):
 
 #TO-DO: make these functional so they don't interfere with minigames
 func _hide_buttons():
-	
+	overworld.hide()
 	pass
 
 func _show_buttons():
@@ -47,6 +49,8 @@ func _progress_state(room):
 	if (progress_tracker !=0):
 		#if the  room is selected in right order
 		if room == room_order:
+			overworld.hide()
+			start_room.emit(room,false)
 			#TO-DO: START CORRECT SPEECH AND MINIGAME, STOP THIS UNTIL IT'S DONE
 			#this should be done so that it can recieve a number and a boolean,
 			#signifying which room is being visited, and if it is the correct order
@@ -65,7 +69,7 @@ func _progress_state(room):
 		#if in main menu, advance to overworld
 		progress_tracker += 1
 	print(progress_tracker)
-	if progress_tracker >= 1:
+	if progress_tracker == 1:
 		print("overworld")
 		overworld.show()
 		menu.hide()
@@ -82,4 +86,8 @@ func _progress_state(room):
 		testSprite.show()
 		overworld.hide()
 		
+	pass
+
+func _restart_overworld():
+	print("hello")
 	pass
