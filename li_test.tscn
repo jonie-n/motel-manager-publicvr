@@ -94,4 +94,11 @@ offset_right = 1102.0
 offset_bottom = 724.0
 text = "This button triggers the room!"
 
+[node name="next_scene" type="Button" parent="."]
+offset_left = 1602.0
+offset_top = 857.0
+offset_right = 1826.0
+offset_bottom = 929.0
+text = "Go to Next Scene"
+
 [connection signal="pressed" from="room_trigger" to="." method="_on_room_trigger_pressed"]
