@@ -1,23 +1,40 @@
-[gd_scene load_steps=9 format=3 uid="uid://ne1xqtpdk57e"]
+[gd_scene load_steps=12 format=3 uid="uid://ne1xqtpdk57e"]
 
 [ext_resource type="Script" path="res://Textbox.gd" id="1_hy66s"]
 [ext_resource type="Script" path="res://li_test.gd" id="1_v5wbf"]
 [ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="2_011v5"]
+[ext_resource type="FontFile" uid="uid://bcpvipvxypc0a" path="res://assets/DIN Alternate Bold.otf" id="3_8d3r5"]
+[ext_resource type="Texture2D" uid="uid://cas68jh44nxnv" path="res://assets/Textbox Template transparent.PNG" id="3_2828h"]
 [ext_resource type="Texture2D" uid="uid://ks2g4jjtk3hs" path="res://test asset/terraria.png" id="3_hvj80"]
+[ext_resource type="Texture2D" uid="uid://bm82upocdyrrv" path="res://assets/Textbox Template transparent - 副本.PNG" id="4_44bay"]
 [ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="4_ovsog"]
 [ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="5_hoxe6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jelqp"]
-bg_color = Color(0.0509804, 0.0509804, 0.0509804, 1)
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8flg"]
-bg_color = Color(0.152941, 0.152941, 0.152941, 1)
+bg_color = Color(0.152941, 0.152941, 0.152941, 0)
 
 [node name="Li_Test" type="Node2D"]
 script = ExtResource("1_v5wbf")
 
 [node name="Textbox" type="CanvasLayer" parent="."]
 script = ExtResource("1_hy66s")
+
+[node name="CharacterContainer" type="MarginContainer" parent="Textbox"]
+offset_left = 127.0
+offset_top = 619.0
+offset_right = 460.0
+offset_bottom = 689.0
+
+[node name="Label2" type="Label" parent="Textbox/CharacterContainer"]
+z_index = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0.505882, 0.290196, 0.192157, 1)
+theme_override_fonts/font = ExtResource("3_8d3r5")
+theme_override_font_sizes/font_size = 40
+text = "character name"
 
 [node name="TextboxContainer" type="MarginContainer" parent="Textbox"]
 z_index = 10
@@ -26,7 +43,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -289.0
+offset_top = -360.0
 offset_right = -8.0
 offset_bottom = -4.0
 grow_horizontal = 2
@@ -37,15 +54,26 @@ theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 metadata/_edit_group_ = true
 
+[node name="TextboxTemplateTransparent" type="Sprite2D" parent="Textbox/TextboxContainer"]
+z_as_relative = false
+position = Vector2(258, -45)
+scale = Vector2(1.456, 0.869565)
+texture = ExtResource("3_2828h")
+
+[node name="TextboxTemplateTransparent-副本" type="Sprite2D" parent="Textbox/TextboxContainer"]
+position = Vector2(950, 182)
+scale = Vector2(0.724397, 0.546721)
+texture = ExtResource("4_44bay")
+
 [node name="Panel" type="Panel" parent="Textbox/TextboxContainer"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jelqp")
 
 [node name="MarginContainer" type="MarginContainer" parent="Textbox/TextboxContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 30
+theme_override_constants/margin_left = 90
 theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 30
+theme_override_constants/margin_right = 90
 theme_override_constants/margin_bottom = 25
 
 [node name="Panel" type="Panel" parent="Textbox/TextboxContainer/MarginContainer"]
@@ -59,8 +87,10 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.505882, 0.286275, 0.188235, 1)
 theme_override_constants/line_spacing = -9
-theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("3_8d3r5")
+theme_override_font_sizes/font_size = 40
 text = " Long Text!!!!!"
 autowrap_mode = 1
 clip_text = true

@@ -3,7 +3,8 @@ const CHAR_READ_RATE = 30
 
 signal isFinish
 @onready var textbox_container = $TextboxContainer
-@onready var label = $TextboxContainer/MarginContainer/HBoxContainer/Label
+@onready var label_text= $TextboxContainer/MarginContainer/HBoxContainer/Label
+@onready var label_character= $CharacterContainer/Label2
 #not sure if this is the proper way to store the dialogues
 var tasks = [
 	#task index[0]
@@ -45,21 +46,23 @@ var current_conversation = -1
 
 func _ready():
 	hide_textbox()
-	add_text("initial text")
+	add_text("","")
 	#set_process_input(true)
 
 # 
 func hide_textbox():
-	label.text = ""
+	label_text.text = ""
+	label_character.text = ""
 	textbox_container.hide()
 	
 func show_textbox():
 	textbox_container.show()
 
 # prints the new text on the textbox
-func add_text(next_text):
+func add_text(next_character, next_text):
 	var tween = create_tween()
-	label.text = next_text
+	label_character.text = next_character
+	label_text.text = next_text
 	show_textbox()
 	#var duration = len(next_text) * CHAR_READ_RATE
 	#tween.tween_property(label, "visible_characters", len(next_text), len(next_text)*0.1)
@@ -72,10 +75,11 @@ func _input(event):
 				current_room = tasks[current_task_index]
 				current_conversation += 1
 				if current_conversation < len(current_room):
-					var display_text = current_room[current_conversation]["character"] + ":" + current_room[current_conversation]["text"]
-					add_text("")
+					var display_character = current_room[current_conversation]["character"] + ":"
+					var display_text = current_room[current_conversation]["text"]
+					add_text("","")
 					show_character()
-					add_text(display_text)
+					add_text(display_character, display_text)
 				else:
 					print("should move to next scene, signal isFinish emitted")
 					var parent = get_parent()
