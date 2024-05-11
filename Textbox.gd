@@ -61,8 +61,8 @@ func add_text(next_text):
 	var tween = create_tween()
 	label.text = next_text
 	show_textbox()
-	#var duration = len(next_text) * CHAR_READ_RATE
-	#tween.tween_property(label, "visible_characters", len(next_text), len(next_text)*0.1)
+	var duration = len(next_text) * CHAR_READ_RATE
+	tween.tween_property(label, "visible_characters", len(next_text), len(next_text)*0.1)
 
 # on each click, get the current room, current conversation, and print the next text. 
 func _input(event):
