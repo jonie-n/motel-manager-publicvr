@@ -55,5 +55,4 @@ func _on_game_manager_start_room(room, status):
 	print("test")
 	room_index = room
 	_on_room_trigger_pressed()
-	
 	pass # Replace with function body.
