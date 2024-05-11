@@ -7,12 +7,14 @@ extends Control
 #this is the start scene that opens when the start_button is pressed
 @onready var start_scene = preload("res://main_scene.tscn");
 @onready var credits_text = $TextEdit;
+@onready var credit_exit = $Credit_Exit_Button as Button
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	start_button.button_down.connect(on_start_pressed)
 	exit_button.button_down.connect(on_exit_pressed)
 	credit_button.button_down.connect(on_credit_pressed)
+	credit_exit.button_down.connect(on_credit_exit_pressed)
 	
 
 func on_start_pressed() -> void:
@@ -23,6 +25,11 @@ func on_exit_pressed() -> void:
 	
 func on_credit_pressed() -> void:
 	credits_text.visible = true;
+	credit_exit.visible = true;
+
+func on_credit_exit_pressed() -> void:
+	credit_exit.visible = false;
+	credits_text.visible = false;
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
