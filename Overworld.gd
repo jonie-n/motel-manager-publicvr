@@ -43,21 +43,21 @@ func _process(delta):
 
 
 func _goto_room1():
- selected_room = 1
+ selected_room = 0
  next_goal = room1
  moving = true
  move_node = $rooms/room1/room1path/room1pathfollow2D
  pass # Replace with function body.
 
 func _goto_room2():
- selected_room = 2
+ selected_room = 1
  next_goal = room2
  moving = true
  move_node = $rooms/room2/room2path/room2pathfollow2D
  pass
 	
 func _goto_room3():
- selected_room = 3
+ selected_room = 2
  next_goal = room3
  moving = true
  move_node = $rooms/room3/room3path/room2pathfollow2D

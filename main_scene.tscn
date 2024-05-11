@@ -174,7 +174,6 @@ texture = ExtResource("7_n1lwe")
 
 [node name="TextRoom" type="Node2D" parent="GameManager"]
 visible = false
-scale = Vector2(1, 1)
 script = ExtResource("7_a7145")
 
 [node name="Textbox" type="CanvasLayer" parent="GameManager/TextRoom"]

@@ -19,14 +19,15 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	#textbox.set_room(room_index)
 	pass
 
 # when room_trigger_button is pressed, show textbox, room, characters, and hide the button itself
 func _on_room_trigger_pressed():
 	show()
-	room_trigger_button.hide()
-	textbox.show()
+	#room_trigger_button.hide()
 	textbox.set_room(room_index)
+	textbox.show()
 	textbox.set_process_input(true)
 	room_background.show()
 	#$room_trigger.hide()
@@ -51,6 +52,8 @@ func show_character3():
 
 # show the room from the overworld, instantiate the room number
 func _on_game_manager_start_room(room, status):
-	_on_room_trigger_pressed()
+	print("test")
 	room_index = room
+	_on_room_trigger_pressed()
+	
 	pass # Replace with function body.

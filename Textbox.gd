@@ -26,18 +26,18 @@ var tasks = [
 
 ],
 	#task index 1
-	[],
+	[{"character":"moose","text":"1"}],
 	#task index 2
-	[],
+	[{"character":"moose","text":"2"}],
 	#task index 3
-	[],
+	[{"character":"moose","text":"3"}],
 	#task index 4
-	[],
+	[{"character":"moose","text":"4"}],
 	#task index 5
-	[]
+	[{"character":"moose","text":"5"}]
 ]
 # the index of task starting from 0
-var current_task_index = 0
+var current_task_index
 # the current array that stores the character name and dialogues
 var current_room
 # the index of the conversation
@@ -96,3 +96,4 @@ func show_character():
 # sets the current number
 func set_room(room):
 	current_room = room
+	current_task_index = room

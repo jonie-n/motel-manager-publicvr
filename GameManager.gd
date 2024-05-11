@@ -37,19 +37,19 @@ func _progress_stuff():
 	#called whenever the guy reaches the door. 
 func _progress_state(room):
 	#if it is not in the main menu rn
-	if (progress_tracker !=0):
+	if (true):
 		overworld.hide()
-		if (room == 1) && (tracker[room] == false):
+		if (room == 0) && (tracker[room] == false):
 			start_room.emit(0, false)
-		elif (room == 1) && (tracker[room] == true):
+		elif (room == 0) && (tracker[room] == true):
 			start_room.emit(1, false)
-		elif (room == 2) && (tracker[room] == false):
+		elif (room == 1) && (tracker[room] == false):
 			start_room.emit(2, false)
-		elif (room == 2) && (tracker[room] == true):
+		elif (room == 1) && (tracker[room] == true):
 			start_room.emit(3, false)
-		elif (room == 3) && (tracker[room] == false):
+		elif (room == 2) && (tracker[room] == false):
 			start_room.emit(4, false)
-		elif (room == 3) && (tracker[room] == true):
+		elif (room == 2) && (tracker[room] == true):
 			start_room.emit(5, false)
 		print("correct!")
 		#advances trackers
@@ -60,9 +60,9 @@ func _progress_state(room):
 	else:
 		#if in main menu, advance to overworld
 		progress_tracker += 1
-	print(progress_tracker)
+	#print(progress_tracker)
 	if progress_tracker == 1:
-		print("overworld")
+		#print("overworld")
 		overworld.show()
 		menu.hide()
 		menuButton.hide()
@@ -77,7 +77,7 @@ func _progress_state(room):
 		print("ending")
 		testSprite.show()
 		overworld.hide()
-		
+	print(room)
 	pass
 
 func _restart_overworld():
