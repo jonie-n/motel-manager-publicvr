@@ -49,6 +49,17 @@ func show_character3():
 	character3.show()
 	character2.hide()
 	character1.hide()
+	
+# hide all assets
+func hide_all():
+	character1.hide()
+	character2.hide()
+	character3.hide()
+	textbox.hide()
+	textbox.set_process_input(false)
+	room_background.hide()
+	room_trigger_button.hide()
+	
 
 # show the room from the overworld, instantiate the room number
 func _on_game_manager_start_room(room, status):
