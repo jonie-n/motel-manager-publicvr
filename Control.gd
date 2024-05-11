@@ -15,7 +15,6 @@ func _process(delta):
 func _on_button_pressed():
 	var scroll_speed = 100
 	var new_x = background.position.x + scroll_speed
-	var new_position = Vector2(new_x,background.position.y)
 	background.position.x = new_x
 	num_pressed+=1
 	
