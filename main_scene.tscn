@@ -1,20 +1,23 @@
-[gd_scene load_steps=21 format=3 uid="uid://23ckc4wtlpgq"]
+[gd_scene load_steps=24 format=3 uid="uid://23ckc4wtlpgq"]
 
 [ext_resource type="Script" path="res://GameManager.gd" id="1_wcjfa"]
 [ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_gry4f"]
 [ext_resource type="Script" path="res://Overworld.gd" id="3_es814"]
-[ext_resource type="Texture2D" uid="uid://baaldyaty47k6" path="res://test asset/housebackgroundgreyscale-2.png" id="4_gx1j3"]
+[ext_resource type="Texture2D" uid="uid://cqh160cl0r4yl" path="res://assets/housebackground_midday.png" id="4_1u5r0"]
 [ext_resource type="Texture2D" uid="uid://cscg7jxn81egx" path="res://test asset/test 23.png" id="5_t57vp"]
-[ext_resource type="Texture2D" uid="uid://bdijbyhgls5gd" path="res://test asset/mooseoverworld.png" id="6_o8i6n"]
+[ext_resource type="Texture2D" uid="uid://dxkg4ct8yfdq" path="res://assets/Moose_Walk(finished)-14 2.png" id="6_kt5kq"]
 [ext_resource type="Script" path="res://li_test.gd" id="7_a7145"]
 [ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="7_n1lwe"]
 [ext_resource type="Script" path="res://Textbox.gd" id="8_vq8rl"]
-[ext_resource type="Texture2D" uid="uid://b47yior3pnx6o" path="res://test asset/amongus.png" id="9_ta2lm"]
-[ext_resource type="Texture2D" uid="uid://ks2g4jjtk3hs" path="res://test asset/terraria.png" id="10_758dm"]
-[ext_resource type="FontFile" uid="uid://bcpvipvxypc0a" path="res://assets/DIN Alternate Bold.otf" id="10_esunj"]
-[ext_resource type="Texture2D" uid="uid://cas68jh44nxnv" path="res://assets/Textbox Template transparent.PNG" id="11_p0qv0"]
-[ext_resource type="Texture2D" uid="uid://bm82upocdyrrv" path="res://assets/Textbox Template transparent - 副本.PNG" id="12_ismql"]
+[ext_resource type="Texture2D" uid="uid://gyfhbxaha7x3" path="res://assets/bunmom.png" id="10_km5cy"]
+[ext_resource type="Texture2D" uid="uid://cyugks3gfv6y3" path="res://assets/Winston_portrait .png" id="11_bhvud"]
 [ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="12_qenaa"]
+[ext_resource type="Texture2D" uid="uid://camdfgxb2woub" path="res://assets/frogdadld.png" id="12_xkmeo"]
+[ext_resource type="FontFile" uid="uid://bcpvipvxypc0a" path="res://assets/DIN Alternate Bold.otf" id="14_lju6h"]
+[ext_resource type="Texture2D" uid="uid://cas68jh44nxnv" path="res://assets/Textbox Template transparent.PNG" id="15_gk3sn"]
+[ext_resource type="Texture2D" uid="uid://bm82upocdyrrv" path="res://assets/Textbox Template transparent - 副本.PNG" id="16_vex1u"]
+[ext_resource type="Texture2D" uid="uid://b10asmg7gk8dm" path="res://assets/room1_bg.PNG" id="17_rebd4"]
+[ext_resource type="Texture2D" uid="uid://dt8v0jk5yrxf2" path="res://assets/room2_bg.png" id="18_4xprl"]
 
 [sub_resource type="Curve2D" id="Curve2D_45jvw"]
 _data = {
@@ -34,10 +37,10 @@ _data = {
 }
 point_count = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_af5in"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l2jyk"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l13n"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5jdma"]
 bg_color = Color(0.152941, 0.152941, 0.152941, 0)
 
 [node name="MAIN_SCENE" type="Node2D"]
@@ -53,12 +56,14 @@ scale = Vector2(0.608051, 0.499624)
 texture = ExtResource("2_gry4f")
 
 [node name="menuButton" type="Button" parent="GameManager"]
-offset_left = 81.0
-offset_top = 77.0
-offset_right = 995.0
-offset_bottom = 529.0
+offset_left = 339.881
+offset_top = 200.0
+offset_right = 763.881
+offset_bottom = 419.0
+text = "click here 2 play yay :D"
 
 [node name="Overworld" type="Node2D" parent="GameManager" node_paths=PackedStringArray("room1", "room2", "room3")]
+visible = false
 script = ExtResource("3_es814")
 room1 = NodePath("rooms/room1")
 room2 = NodePath("rooms/room2")
@@ -66,7 +71,7 @@ room3 = NodePath("rooms/room3")
 
 [node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld"]
 scale = Vector2(0.361944, 0.367919)
-texture = ExtResource("4_gx1j3")
+texture = ExtResource("4_1u5r0")
 centered = false
 
 [node name="Sprite2D" type="Sprite2D" parent="GameManager/Overworld/Sprite2D"]
@@ -80,9 +85,9 @@ scale = Vector2(0.29, 0.29)
 texture = ExtResource("5_t57vp")
 
 [node name="Player" type="Sprite2D" parent="GameManager/Overworld"]
-position = Vector2(693, 389)
-scale = Vector2(0.484375, 0.484375)
-texture = ExtResource("6_o8i6n")
+position = Vector2(652.976, 303.659)
+scale = Vector2(0.0490365, 0.0490365)
+texture = ExtResource("6_kt5kq")
 
 [node name="rooms" type="Node2D" parent="GameManager/Overworld"]
 
@@ -90,13 +95,14 @@ texture = ExtResource("6_o8i6n")
 position = Vector2(380.495, 203.605)
 
 [node name="Button" type="Button" parent="GameManager/Overworld/rooms/room1"]
+visibility_layer = 0
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -45.0
-offset_top = -18.0
-offset_right = 44.0
-offset_bottom = 45.0
+offset_left = -75.0
+offset_top = -58.0
+offset_right = 68.0
+offset_bottom = 54.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -117,13 +123,14 @@ texture = ExtResource("5_t57vp")
 position = Vector2(760.99, 407.21)
 
 [node name="Button" type="Button" parent="GameManager/Overworld/rooms/room2"]
+visibility_layer = 0
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -307.0
-offset_top = 41.0
-offset_right = -232.0
-offset_bottom = 90.0
+offset_left = -318.0
+offset_top = 43.0
+offset_right = -222.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -144,13 +151,14 @@ texture = ExtResource("5_t57vp")
 position = Vector2(654.167, 320.732)
 
 [node name="Button" type="Button" parent="GameManager/Overworld/rooms/room3"]
+visibility_layer = 0
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 67.8572
-offset_top = -217.683
-offset_right = 142.857
-offset_bottom = -168.683
+offset_left = 53.0
+offset_top = -245.0
+offset_right = 195.0
+offset_bottom = -145.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -175,8 +183,31 @@ position = Vector2(595, 366)
 texture = ExtResource("7_n1lwe")
 
 [node name="TextRoom" type="Node2D" parent="GameManager"]
-visible = false
 script = ExtResource("7_a7145")
+
+[node name="Lillie" type="Sprite2D" parent="GameManager/TextRoom"]
+z_index = 1
+position = Vector2(911.661, 341.988)
+scale = Vector2(0.425621, 0.42562)
+texture = ExtResource("10_km5cy")
+
+[node name="Moose" type="Sprite2D" parent="GameManager/TextRoom"]
+z_index = 2
+position = Vector2(134.3, 355.012)
+scale = Vector2(0.378202, 0.378202)
+texture = ExtResource("11_bhvud")
+
+[node name="Tad" type="Sprite2D" parent="GameManager/TextRoom"]
+z_index = 1
+position = Vector2(767.262, 348.171)
+scale = Vector2(0.46545, 0.46545)
+texture = ExtResource("12_xkmeo")
+
+[node name="room" type="Sprite2D" parent="GameManager/TextRoom"]
+visible = false
+position = Vector2(573.81, 323.78)
+scale = Vector2(0.952363, 1.66756)
+texture = ExtResource("12_qenaa")
 
 [node name="Textbox" type="CanvasLayer" parent="GameManager/TextRoom"]
 script = ExtResource("8_vq8rl")
@@ -191,7 +222,7 @@ offset_bottom = 689.0
 z_index = 3
 layout_mode = 2
 theme_override_colors/font_color = Color(0.505882, 0.290196, 0.192157, 1)
-theme_override_fonts/font = ExtResource("10_esunj")
+theme_override_fonts/font = ExtResource("14_lju6h")
 theme_override_font_sizes/font_size = 40
 text = "character name"
 
@@ -217,16 +248,16 @@ metadata/_edit_group_ = true
 z_as_relative = false
 position = Vector2(258, -45)
 scale = Vector2(1.456, 0.869565)
-texture = ExtResource("11_p0qv0")
+texture = ExtResource("15_gk3sn")
 
 [node name="TextboxTemplateTransparent-副本" type="Sprite2D" parent="GameManager/TextRoom/Textbox/TextboxContainer"]
 position = Vector2(950, 182)
 scale = Vector2(0.724397, 0.546721)
-texture = ExtResource("12_ismql")
+texture = ExtResource("16_vex1u")
 
 [node name="Panel" type="Panel" parent="GameManager/TextRoom/Textbox/TextboxContainer"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_af5in")
+theme_override_styles/panel = SubResource("StyleBoxFlat_l2jyk")
 
 [node name="MarginContainer" type="MarginContainer" parent="GameManager/TextRoom/Textbox/TextboxContainer"]
 layout_mode = 2
@@ -237,7 +268,7 @@ theme_override_constants/margin_bottom = 25
 
 [node name="Panel" type="Panel" parent="GameManager/TextRoom/Textbox/TextboxContainer/MarginContainer"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_1l13n")
+theme_override_styles/panel = SubResource("StyleBoxFlat_5jdma")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="GameManager/TextRoom/Textbox/TextboxContainer/MarginContainer"]
 layout_mode = 2
@@ -248,33 +279,19 @@ size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_colors/font_color = Color(0.505882, 0.286275, 0.188235, 1)
 theme_override_constants/line_spacing = -9
-theme_override_fonts/font = ExtResource("10_esunj")
+theme_override_fonts/font = ExtResource("14_lju6h")
 theme_override_font_sizes/font_size = 40
 text = " Long Text!!!!!"
 autowrap_mode = 1
 clip_text = true
 
-[node name="Lillie" type="Sprite2D" parent="GameManager/TextRoom"]
-z_index = 1
-position = Vector2(945, 432)
-texture = ExtResource("9_ta2lm")
+[node name="Room1Bg" type="Sprite2D" parent="GameManager/TextRoom"]
+position = Vector2(960, 540)
+texture = ExtResource("17_rebd4")
 
-[node name="Moose" type="Sprite2D" parent="GameManager/TextRoom"]
-z_index = 3
-position = Vector2(320, 425)
-scale = Vector2(0.731084, 0.731084)
-texture = ExtResource("10_758dm")
-
-[node name="Tad" type="Sprite2D" parent="GameManager/TextRoom"]
-z_index = 1
-position = Vector2(1609, 413)
-scale = Vector2(0.833771, 0.833771)
-texture = ExtResource("7_n1lwe")
-
-[node name="room" type="Sprite2D" parent="GameManager/TextRoom"]
-position = Vector2(961.5, 461.625)
-scale = Vector2(1.59917, 2.30112)
-texture = ExtResource("12_qenaa")
+[node name="Room2Bg" type="Sprite2D" parent="GameManager/TextRoom"]
+position = Vector2(960, 540)
+texture = ExtResource("18_4xprl")
 
 [connection signal="start_room" from="GameManager" to="GameManager/TextRoom" method="_on_game_manager_start_room"]
 [connection signal="pressed" from="GameManager/menuButton" to="GameManager" method="_progress_stuff"]
@@ -282,3 +299,4 @@ texture = ExtResource("12_qenaa")
 [connection signal="pressed" from="GameManager/Overworld/rooms/room1/Button" to="GameManager/Overworld" method="_goto_room1"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room2/Button" to="GameManager/Overworld" method="_goto_room2"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room3/Button" to="GameManager/Overworld" method="_goto_room3"]
+[connection signal="isFinish" from="GameManager/TextRoom/Textbox" to="GameManager" method="_restart_overworld"]

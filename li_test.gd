@@ -2,7 +2,8 @@ extends Node2D
 @onready var character1 = $Lillie
 @onready var character2 = $Moose
 @onready var character3 = $Tad
-@onready var room_background = $room
+@onready var room1_background = $Room1Bg
+@onready var room2_background = $Room2Bg
 @onready var textbox = $Textbox
 @onready var room_trigger_button =  $room_trigger
 var room_index = 0
@@ -13,7 +14,8 @@ func _ready():
 	character1.hide()
 	character2.hide()
 	character3.hide()
-	room_background.hide()
+	room1_background.hide()
+	room2_background.hide()
 	textbox.hide()
 	textbox.set_process_input(false)
 
@@ -29,9 +31,14 @@ func _on_room_trigger_pressed():
 	textbox.set_room(room_index)
 	textbox.show()
 	textbox.set_process_input(true)
-	room_background.show()
+	show_background(room_index)
 	#$room_trigger.hide()
 
+func show_background(room_index):
+	if room_index == 0:
+		room1_background.show()
+	elif room_index == 1:
+		room2_background.show()
 # shows character 1	
 func show_character1():
 	character1.show()
@@ -57,7 +64,8 @@ func hide_all():
 	character3.hide()
 	textbox.hide()
 	textbox.set_process_input(false)
-	room_background.hide()
+	room1_background.hide()
+	room2_background.hide()
 	#room_trigger_button.hide()
 	
 
