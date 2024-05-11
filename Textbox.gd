@@ -80,7 +80,7 @@ func _input(event):
 					print("should move to next scene, signal isFinish emitted")
 					var parent = get_parent()
 					parent.hide_all()
-					emit_signal("isFinish")  # Emit the signal when dialogue ends
+					isFinish.emit()  # Emit the signal when dialogue ends
 
 # a switch to show the character accroding to the tasks dictionary
 func show_character():
