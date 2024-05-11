@@ -4,7 +4,6 @@ var current_scene = null
 var progress_tracker = 0
 var room_order = 1
 var tracker = [false, false, false]
-var endflag = false
 
 signal start_room(room, status)
 
@@ -14,15 +13,11 @@ var menuButton
 @export var overworld: Node2D
 @export var testSprite: Node2D
 
-var textRoom
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	menu = $mainMenu
 	menuButton = $menuButton
-	textRoom = $TextRoom
-	endflag = false
 	var root = get_tree().get_root()
 	current_scene = root.get_child(root.get_child_count() - 1)
 	print("main menu")
@@ -32,9 +27,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if endflag:
-		testSprite.show()
-		overworld.hide()
+	
 	pass
 
 func _progress_stuff():
@@ -48,19 +41,17 @@ func _progress_state(room):
 		overworld.hide()
 		if (room == 0) && (tracker[room] == false):
 			start_room.emit(0, false)
-			tracker[room] = true
 		elif (room == 0) && (tracker[room] == true):
 			start_room.emit(1, false)
 		elif (room == 1) && (tracker[room] == false):
 			start_room.emit(2, false)
-			tracker[room] = true
 		elif (room == 1) && (tracker[room] == true):
 			start_room.emit(3, false)
 		elif (room == 2) && (tracker[room] == false):
 			start_room.emit(4, false)
-			tracker[room] = true
 		elif (room == 2) && (tracker[room] == true):
 			start_room.emit(5, false)
+		print("correct!")
 		#advances trackers
 		if room != 0:
 			tracker[room - 1] = true
@@ -84,12 +75,11 @@ func _progress_state(room):
 		#TO-DO: insert ending sequences and button to main menu
 		#maybe also reset this script. idk
 		print("ending")
-		endflag = true
-		
+		testSprite.show()
+		overworld.hide()
 	print(room)
 	pass
 
 func _restart_overworld():
-	overworld.show()
-	textRoom.hide()
+	print("hello")
 	pass

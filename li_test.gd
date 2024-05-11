@@ -58,7 +58,7 @@ func hide_all():
 	textbox.hide()
 	textbox.set_process_input(false)
 	room_background.hide()
-	#room_trigger_button.hide()
+	room_trigger_button.hide()
 	
 
 # show the room from the overworld, instantiate the room number
