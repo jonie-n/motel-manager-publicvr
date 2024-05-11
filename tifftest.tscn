@@ -1,42 +1,14 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-[gd_scene load_steps=11 format=3 uid="uid://c0pyhxeidf31n"]
-=======
-[gd_scene load_steps=4 format=3 uid="uid://24v2i5lmknxy"]
->>>>>>> 20841abc6435b16adef2d0b595372cd8d41c062d
-=======
-[gd_scene load_steps=4 format=3 uid="uid://c0pyhxeidf31n"]
->>>>>>> parent of 20841ab (added small things)
+[gd_scene load_steps=4 format=3 uid="uid://bcsoftjqkg78c"]
 
 [ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
-[ext_resource type="FontFile" uid="uid://d225uw5rxj1ex" path="res://AmaticSC-Regular.ttf" id="3_dyegm"]
-[ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="3_unhax"]
-[ext_resource type="Texture2D" uid="uid://vbrr5oe87c7j" path="res://test asset/Untitled_Artwork.png" id="4_4el7m"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_krbf5"]
-texture = ExtResource("4_4el7m")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rw43d"]
-texture = ExtResource("4_4el7m")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ek8v8"]
-texture = ExtResource("4_4el7m")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aaqvc"]
-texture = ExtResource("4_4el7m")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_op6tc"]
-texture = ExtResource("4_4el7m")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_42ukr"]
-texture = ExtResource("4_4el7m")
+[ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_u8wfj"]
+[ext_resource type="FontFile" uid="uid://bcpvipvxypc0a" path="res://assets/DIN Alternate Bold.otf" id="3_6rct4"]
 
 [node name="menutest" type="Control"]
 layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.241
-offset_right = -39.0
-offset_bottom = -1.28006
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jbooo")
@@ -54,30 +26,18 @@ offset_bottom = 345.0
 grow_horizontal = 2
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Node/HBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 900
-alignment = 1
-
-[node name="Seperator4" type="Control" parent="Node/HBoxContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="Exit_Credits" type="Button" parent="Node/HBoxContainer/VBoxContainer"]
-visible = false
-custom_minimum_size = Vector2(200, 75)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("3_dyegm")
-theme_override_font_sizes/font_size = 38
-text = "Exit Credits
-"
-
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 1926.0
-offset_bottom = 1077.0
-texture = ExtResource("3_unhax")
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.117
+offset_left = 7.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = -133.36
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_u8wfj")
 expand_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -85,75 +45,63 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1138.0
-offset_top = 180.0
-offset_right = 32.0
-offset_bottom = -180.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 190
+
+[node name="Seperator2" type="Control" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
 layout_direction = 2
 layout_mode = 2
 alignment = 1
 
+[node name="Seperator2" type="Control" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(1000, 2.08165e-12)
+layout_mode = 2
+
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-theme_override_constants/separation = 0
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 40
 alignment = 1
 
 [node name="Seperator4" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(2.08165e-12, 100)
 layout_mode = 2
 
 [node name="Start_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(350, 175)
+custom_minimum_size = Vector2(200, 75)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("3_dyegm")
-theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = SubResource("StyleBoxTexture_krbf5")
-theme_override_styles/hover = SubResource("StyleBoxTexture_rw43d")
+theme_override_fonts/font = ExtResource("3_6rct4")
+theme_override_font_sizes/font_size = 38
 text = "Start Game"
 
 [node name="Exit_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(350, 175)
+custom_minimum_size = Vector2(200, 75)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("3_dyegm")
-theme_override_font_sizes/font_size = 51
-theme_override_styles/normal = SubResource("StyleBoxTexture_ek8v8")
-theme_override_styles/hover = SubResource("StyleBoxTexture_aaqvc")
+theme_override_fonts/font = ExtResource("3_6rct4")
+theme_override_font_sizes/font_size = 38
 text = "Exit Game"
 
 [node name="Credits_Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
-custom_minimum_size = Vector2(350, 175)
+custom_minimum_size = Vector2(200, 75)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("3_dyegm")
-theme_override_font_sizes/font_size = 53
-theme_override_styles/normal = SubResource("StyleBoxTexture_op6tc")
-theme_override_styles/hover = SubResource("StyleBoxTexture_42ukr")
+theme_override_fonts/font = ExtResource("3_6rct4")
+theme_override_font_sizes/font_size = 38
 text = "Credits"
 
-[node name="CreditsText" type="TextEdit" parent="."]
+[node name="TextEdit" type="TextEdit" parent="."]
 visible = false
 layout_mode = 2
 offset_right = 1920.0
 offset_bottom = 1080.0
 theme_override_colors/background_color = Color(1, 1, 1, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_dyegm")
 theme_override_font_sizes/font_size = 100
 text = "							CREDITS:
-				Brown RISD Game Dev
-
-							among us
-							      sus"
+				Brown RISD Game Dev"
