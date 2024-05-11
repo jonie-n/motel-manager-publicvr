@@ -38,7 +38,7 @@ func _progress_stuff():
 	#called whenever the guy reaches the door. 
 func _progress_state(room):
 	#if it is not in the main menu rn
-	if (true):
+	if (progress_tracker > 0):
 		overworld.hide()
 		if (room == 0) && (tracker[room] == false):
 			start_room.emit(0, false)
