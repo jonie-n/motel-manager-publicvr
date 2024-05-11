@@ -66,9 +66,9 @@ func add_text(next_text):
 
 # on each click, get the current room, current conversation, and print the next text. 
 func _input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if textbox_container.visible:
+	if textbox_container.visible:
+		if event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 				current_room = tasks[current_task_index]
 				current_conversation += 1
 				if current_conversation < len(current_room):
@@ -80,6 +80,7 @@ func _input(event):
 					print("should move to next scene, signal isFinish emitted")
 					var parent = get_parent()
 					parent.hide_all()
+					current_conversation = -1
 					emit_signal("isFinish")  # Emit the signal when dialogue ends
 
 # a switch to show the character accroding to the tasks dictionary
