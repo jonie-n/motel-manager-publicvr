@@ -253,3 +253,4 @@ texture = ExtResource("12_qenaa")
 [connection signal="pressed" from="GameManager/Overworld/rooms/room1/Button" to="GameManager/Overworld" method="_goto_room1"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room2/Button" to="GameManager/Overworld" method="_goto_room2"]
 [connection signal="pressed" from="GameManager/Overworld/rooms/room3/Button" to="GameManager/Overworld" method="_goto_room3"]
+[connection signal="isFinish" from="GameManager/TextRoom/Textbox" to="GameManager" method="_restart_overworld"]
