@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bcsoftjqkg78c"]
+[gd_scene load_steps=4 format=3 uid="uid://dxhopnyrseiwg"]
 
 [ext_resource type="Script" path="res://tifftest.gd" id="1_jbooo"]
 [ext_resource type="Texture2D" uid="uid://c5om80j3ygndi" path="res://test asset/Splash screen flat colors.PNG" id="2_u8wfj"]

@@ -286,11 +286,13 @@ autowrap_mode = 1
 clip_text = true
 
 [node name="Room1Bg" type="Sprite2D" parent="GameManager/TextRoom"]
-position = Vector2(960, 540)
+position = Vector2(574.405, 328.049)
+scale = Vector2(0.598338, 0.607498)
 texture = ExtResource("17_rebd4")
 
 [node name="Room2Bg" type="Sprite2D" parent="GameManager/TextRoom"]
-position = Vector2(960, 540)
+position = Vector2(572.917, 325)
+scale = Vector2(0.596788, 0.601852)
 texture = ExtResource("18_4xprl")
 
 [connection signal="start_room" from="GameManager" to="GameManager/TextRoom" method="_on_game_manager_start_room"]
