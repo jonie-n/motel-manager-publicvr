@@ -7,11 +7,9 @@ var tracker = [false, false, false]
 
 var endflag = false
 signal start_room(room, status)
-
+var overworld
 var menu
 var menuButton
-
-@export var overworld: Node2D
 @export var testSprite: Node2D
 
 
@@ -19,9 +17,10 @@ var menuButton
 func _ready():
 	menu = $mainMenu
 	menuButton = $menuButton
+	overworld = $Overworld
 	var root = get_tree().get_root()
 	current_scene = root.get_child(root.get_child_count() - 1)
-	#overworld.hide()
+	
 	pass # Replace with function body.
 
 
