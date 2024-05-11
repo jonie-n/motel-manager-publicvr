@@ -3,7 +3,7 @@ extends Node2D
 @onready var character2 = $Moose
 @onready var character3 = $Tad
 @onready var room_background = $room
-@onready var textbox = $Textbox
+@onready var textbox = $Textbox2
 @onready var room_trigger_button =  $room_trigger
 var room_index = 0
 # Called when the node enters the scene tree for the first time.
