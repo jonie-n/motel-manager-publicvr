@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://ne1xqtpdk57e"]
+[gd_scene load_steps=14 format=3 uid="uid://ne1xqtpdk57e"]
 
 [ext_resource type="Script" path="res://Textbox.gd" id="1_hy66s"]
 [ext_resource type="Script" path="res://li_test.gd" id="1_v5wbf"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bm82upocdyrrv" path="res://assets/Textbox Template transparent - 副本.PNG" id="4_44bay"]
 [ext_resource type="Texture2D" uid="uid://b8s3fhyxqimbf" path="res://test asset/pot png.png" id="4_ovsog"]
 [ext_resource type="Texture2D" uid="uid://dre5c5htjd0ox" path="res://test asset/hotel hallway.jpg" id="5_hoxe6"]
+[ext_resource type="Texture2D" uid="uid://b10asmg7gk8dm" path="res://assets/room1_bg.PNG" id="10_5bpdm"]
+[ext_resource type="Texture2D" uid="uid://dt8v0jk5yrxf2" path="res://assets/room2_bg.png" id="11_ctp8l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jelqp"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -131,5 +133,13 @@ offset_top = 857.0
 offset_right = 1826.0
 offset_bottom = 929.0
 text = "Go to Next Scene"
+
+[node name="Room1Bg" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("10_5bpdm")
+
+[node name="Room2Bg" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("11_ctp8l")
 
 [connection signal="pressed" from="room_trigger" to="." method="_on_room_trigger_pressed"]
