@@ -178,6 +178,7 @@ visible = false
 texture = ExtResource("5_t57vp")
 
 [node name="Node2D" type="Node2D" parent="GameManager"]
+visible = false
 
 [node name="Amongus" type="Sprite2D" parent="GameManager/Node2D"]
 position = Vector2(595, 366)

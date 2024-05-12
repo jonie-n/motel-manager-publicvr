@@ -45,7 +45,8 @@ var tasks = [
 		{"character": "Tinker", "text": "I think your brother would be proud of you. You’re filling big shoes!"},
 		{"character": "Moose", "text": "I don’t know what to say."},
 		{"character": "Bernard", "text": "Don’t say anything! Just enjoy the party, son!"}
-	]
+	],
+	[]
 ]
 
 # the index of task starting from 0
