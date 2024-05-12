@@ -1,7 +1,7 @@
 extends Node
 
 var current_scene = null
-var progress_tracker = 0
+var progress_tracker = 1
 var room_order = 1
 var tracker = [false, false, false]
 
