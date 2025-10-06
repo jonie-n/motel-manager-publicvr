@@ -49,3 +49,7 @@
 1. Clone or download the repository.
 2. Open the project in Godot.
 3. Run `main_scene.tscn` to start the game.
+
+![Background](assets/motel.png)
+![Character](assets/bunmon.png)
+![Team](assets/read.png)
